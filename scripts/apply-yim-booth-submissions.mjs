@@ -24,8 +24,10 @@ export const HALL_TO_UPLOAD = {
   5: 8,   // Her Life, Her Choice
   6: 23,  // Eco-Scouts
   7: 2,   // Secure Shield
+  8: 19,  // GOOD for a Sustainable Future (backwall / poster 19 → booth 8)
   9: 17,  // Gain Line
   10: 12, // Project SAFE / SAFE SCAN
+  11: 6,  // ChildVoice (pitch: Child Voice 60s Pitching.mp4)
   14: 11, // PAUSE
   15: 15, // Balmanch
   16: 22, // Safe Together
@@ -36,6 +38,7 @@ export const HALL_TO_UPLOAD = {
   21: 3,  // Empower Chatbot (Tiger)
   22: 4,  // Time to Play (Simba)
   23: 13, // C4C
+  24: 16, // Global Youth-Led Movement / Youth-Led Solutions (Restless Development)
 };
 
 const EMPTY_QUIZ = {
