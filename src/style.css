@@ -1151,6 +1151,20 @@ body.touch-device #proximity-prompt:active { transform: translateX(-50%) scale(0
   margin-bottom: 18px;
 }
 
+.overview-box p,
+.reach-text {
+  white-space: pre-wrap;
+}
+
+.reach-text {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.reach-text.hidden { display: none; }
+
 .empty-state {
   margin: 0;
   padding: 14px 16px;

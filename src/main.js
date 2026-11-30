@@ -3296,6 +3296,18 @@ function hasReachStats(stats) {
   return Array.isArray(stats) && stats.some((s) => s && (s.value !== undefined || s.label));
 }
 
+function hasReachContent(info = {}) {
+  return hasReachStats(info.stats) || !!(info.reachText && String(info.reachText).trim());
+}
+
+function renderReachText(text) {
+  const el = $('modal-reach-text');
+  if (!el) return;
+  const body = String(text || '').trim();
+  el.textContent = body;
+  el.classList.toggle('hidden', !body);
+}
+
 function hasContactDetails(info = {}) {
   const links = Array.isArray(info.links) ? info.links : [];
   const socials = info.socials && typeof info.socials === 'object' ? Object.keys(info.socials) : [];
@@ -3462,8 +3474,8 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
   $('modal-placeholder-note').classList.toggle('hidden', hasOverviewCopy || hasPitch);
   $('modal-about-box')?.classList.remove('hidden');
   const statsEmpty = $('modal-stats-empty');
-  const hasStats = hasReachStats(boothInfo.stats);
-  if (statsEmpty) statsEmpty.classList.toggle('hidden', hasStats);
+  const hasReach = hasReachContent(boothInfo);
+  if (statsEmpty) statsEmpty.classList.toggle('hidden', hasReach);
   $('modal-quiz-pill').classList.toggle('hidden', !(realQuiz && quizPassed.has(boothId)));
   $('quiz-tab-dot').classList.toggle('on', realQuiz && !quizPassed.has(boothId));
 
@@ -3482,6 +3494,7 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
   stopPopupVideo($('modal-tv-video'));
 
   renderStats(boothInfo.stats);
+  renderReachText(boothInfo.reachText);
   renderLinksAndSocials(boothInfo);
   renderActionPhotos(boothInfo.images);
   renderQuiz(boothInfo.quiz, boothId);

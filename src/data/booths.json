@@ -1,147 +1,178 @@
 [
   {
     "id": 1,
-    "name": "D-KAWACH",
+    "name": "D-Kawach (Digital Kawach)",
     "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "D-KAWACH by Violence Ends With Us. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "Problem Identification\nChildren and young people increasingly use digital platforms for learning, communication, and entertainment, but they might face online risks such as grooming, manipulation, cyberbullying, harassment, and online child sexual exploitation and abuse (OCSEA). Many lack the knowledge, confidence, and support needed to recognize these risks, set boundaries, respond safely, and seek help.\nThese challenges can be exacerbated for queer and LGBTQI+ children, who may experience stigma, discrimination, harassment, or fear of judgment when disclosing their experiences. A lack of inclusive and non-judgmental support can make it harder for them to speak up or access protection.\nD-Kawach addresses these gaps by focusing on inclusive digital citizenship, consent, power dynamics, and children's agency. Rather than treating children only as individuals who need protection, the project recognizes them as active participants who can build the knowledge and skills to navigate online spaces more safely.\n\nProposed Solution\nD-Kawach is a youth-led initiative that aims to prevent OCSEA through interactive, child-centered, and LGBTQI+-inclusive digital safety education. The project goes beyond basic online safety advice, helping children and young people understand digital consent, grooming, coercion, emotional manipulation, online boundaries, and reporting options. It also aims to empower children and young people as active agents of their own protection, strengthening their confidence and ability to recognize risks, make informed decisions, navigate unsafe online situations, and seek help when needed. A particular focus is placed on creating an inclusive learning environment for queer and LGBTQI+ children, recognizing that online safety education must also address stigma, identity-related risks, and barriers to seeking help.\nThe project also engages parents, teachers, and caregivers to encourage supportive, empathetic, and non-judgmental responses. By strengthening children's agency alongside adult support and child-friendly reporting pathways, D-Kawach aims to help children become more capable of navigating digital risks while ensuring they are not expected to manage harm alone.\n\nTarget Group\nChildren and young people aged 12–18, particularly queer and LGBTQI+ children and children from low-resource communities.\nParents and caregivers.\nTeachers, facilitators, and other child protection stakeholders.\n Geographical coverage\nBagmati Province\nKoshi Province\nGandaki Province\n\nKey Outcomes\n• 200 children and young people reached\n• 110 parents reached , 25 Teachers reached through orientation session\n• 11 schools engaged.\n• 100+ online reach/engagement reported.\n• 3 provinces covered: Bagmati, Koshi, and Gandaki.\nProvincial session progress\nBagmati: 5 of 5 planned sessions completed; 190 participants reported.\nKoshi: 5 of 5 planned sessions completed; 100 participants reported.\nGandaki: 3 of 3 planned child-focused sessions completed; 60 participants reported.\n\nExpected outcomes\nChildren and young people become better able to recognize grooming, coercion, manipulation, and other forms of online harm.\nChildren develop greater confidence in setting boundaries, making informed choices, speaking up, and seeking help.\nQueer and LGBTQI+ children have access to more inclusive and non-judgmental online safety education.\nParents and teachers become better equipped to discuss online safety and respond supportively to children's concerns.\nChild-friendly reporting and referral pathways are strengthened.\nA digital citizenship module and facilitator toolkit are developed and refined for potential use by partner\norganizations.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "200",
+        "label": "Children & youth"
+      },
+      {
+        "value": "110",
+        "label": "Parents"
+      },
+      {
+        "value": "11",
+        "label": "Schools"
+      },
+      {
+        "value": "25",
+        "label": "Educators"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "socials": {
+      "instagram": "https://www.instagram.com/dkawach.official?rpxt=MXA1aWtyanViaTVvbA==",
+      "facebook": "https://www.facebook.com/voiceofchildrenNepal/"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "D-Kawach (Digital Kawach) quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What is online grooming?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "Building trust or an emotional connection with a child to manipulate or sexually exploit them",
+            "Playing online games with friends"
           ],
           "correctIndex": 0
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What should you do if someone online makes you feel unsafe or asks you for inappropriate pictures?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "Keep it secret and continue talking to them",
+            "Stop engaging where safe, seek help from a trusted adult, and use an appropriate reporting mechanism"
           ],
-          "correctIndex": 2
+          "correctIndex": 1
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "Who has a role in keeping children safe online?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "Children only",
+            "Parents only",
+            "Schools only",
+            "Children, families, schools, communities and relevant organisations"
           ],
-          "correctIndex": 0
+          "correctIndex": 3
         }
       ]
     },
-    "organization": "Violence Ends With Us",
-    "theme": "OCSEA"
+    "organization": "D-Kawach",
+    "theme": "OCSEA",
+    "reachText": "200 children and young people reached\n• 110 parents reached , 25 Teachers reached through orientation session\n• 11 schools engaged.\n• 100+ online reach/engagement reported."
   },
   {
     "id": 2,
     "name": "Voice 4 Change",
-    "category": "Child Marriage",
+    "category": "Child, Early and Forced Marriage",
     "logo": "",
     "images": [],
-    "overview": "Voice 4 Change by Violence Ends With Us. Theme: Child Marriage. Full exhibit details are still being prepared.",
+    "overview": "Voice 4 Change is a youth-led initiative addressing Child, Early, and Forced Marriage (CEFM) among adolescents in Xaysomboun Province, Lao PDR. The project responds to limited access to information, language barriers, and low awareness of child rights, protection, and available support. A two-day training was conducted using the Hmong language to make learning accessible and culturally relevant. The sessions used interactive approaches, including games, case studies, problem-solving activities, storytelling, and discussions on child rights, sexual and reproductive health, personal safety, and CEFM. The training engaged 35 young people aged 15–17, with 99% from the Hmong community and 79% girls. Pre- and post-training assessments showed increased knowledge and confidence, with 79%–94% of participants reporting strong understanding across key learning areas. The project was implemented in 2026, followed by reflection and planning for continued 10 youth-led advocacy.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "35",
+        "label": "Children & youth"
+      },
+      {
+        "value": "1",
+        "label": "People reached"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "instagram": "https://www.instagram.com/voice4change_official?stkn=a2Q3MjZ4bmpyY2do",
+      "facebook": "https://web.facebook.com/people/EduRise/61586000077670/?mibextid=wwXIfr&rdid=IoVhDO6gsP8IgIcX&share_url=https%3A%2F%2Fweb.facebook.com%2Fshare%2F1Dc1HWLAoR%2F%3Fmibextid%3DwwXIfr%26_rdc%3D1%26_rdr"
     },
-    "organization": "Violence Ends With Us",
-    "theme": "Child Marriage"
+    "contact": {
+      "email": "voicefourchange@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Voice 4 Change",
+    "theme": "Child, Early and Forced Marriage",
+    "reachText": "1. Children and young people aged 15-17 years old: 35 children\n2. Engaged with 2 facilitator, 1 Co-facilitator, and 5 UNICEF Staff\n3. Coordinated and collaborate with UNICEF Laos, 1 Youth Orgnisation EduRise,Lao Youth Union, Violences Ends With Us\n4. In the last 30 days, the account reached 1.6K views, with 67.2% coming from non-followers. The top-performing content reached 731 views and 31 likes."
   },
   {
     "id": 3,
     "name": "STEPS and RESPOND",
-    "category": "Climate & Environment",
+    "category": "Child Abuse, Neglect, Exploitation and Discrimination (CANE+D)",
     "logo": "",
     "images": [],
-    "overview": "STEPS and RESPOND by EDUCO Philippines / TDH. Theme: Climate & Environment. Full exhibit details are still being prepared.",
+    "overview": "Persistent child abuse, exploitation, and neglect, compounded by weak local protection systems across communities in Bicol Region, present critical threats to children's well-being.\n\nTo address these challenges, Educo Philippines implemented Project STEPS (Strategic Approach Towards Engaging Children in Their Protection and Ensuring a Safe and Protective Environment for Children and Adolescents) from 2022 to 2025. STEPS successfully reinforced child protection across 15 schools, empowering 924 youth leaders, training 275 adults, and reaching over 24,767 beneficiaries through child-led advocacy, school protection corners, and functional referral pathways.\n\nBuilding on this proven success in reducing violence in the school, Project RESPOND (Raising Awareness to End Violence and Other FormS of Child Abuse by Promoting Accountability, Organizing Communities, and Nurturing Duty Bearers) expands this movement from 2026 to 2028 across 42 schools and 30 communities.\n\nTargeting children, parents, teachers, and duty-bearers, Project RESPOND scaled up children and youth leadership through Barangay Children’s Organizations, trains 1,132 duty bearers, and establishes a Child Protection Unit in Caramoran to provide multidisciplinary care that prevents survivor re-traumatization.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
-    "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "links": [
+      {
+        "label": "ph.educo.org",
+        "url": "https://ph.educo.org/child-protection-toolkit-gabay-ng-bata/"
+      },
+      {
+        "label": "ph.educo.org",
+        "url": "https://ph.educo.org/wp-content/uploads/2025/10/CP-Toolkit-for-Parents.pdf"
+      }
+    ],
+    "socials": {
+      "facebook": "https://www.facebook.com/educoph/posts/pfbid02hHXTRvDKcCitLB33khZK5BtNji5JVaskoHMvWyFyZFDCubSrHoijqLLbvLRcyexMl?rdid=UffjqjCJ3OLo8Ymn"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "STEPS and RESPOND quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "Which innovation equipped children, parents, and development workers with practical knowledge and tools to strengthen child protection in their communities?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "Child Protection Corner",
+            "Child Protection Manual and Toolkit",
+            "Positive Discipline Handbook",
+            "Child Leadership Development Program"
           ],
-          "correctIndex": 0
+          "correctIndex": 1
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What is the primary purpose of the Child Protection Unit (CPU)?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "To strengthen coordination among child protection actors and provide specialized services for at risk and abused children",
+            "To serve as a community center for child rights education and awareness campaigns",
+            "To provide child-friendly, coordinated services that prevent re-traumatization of child victim-survivors through multidisciplinary interventions",
+            "To improve access to social, legal, and psychosocial support services for vulnerable children"
           ],
           "correctIndex": 2
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "Which statement best describes the role of children in Project STEPS and RESPOND?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "They receive services from adults.",
+            "They participate only during activities.",
+            "They lead advocacy efforts and influence actions of duty bearers and the community.",
+            "They monitor school attendance."
           ],
-          "correctIndex": 0
+          "correctIndex": 2
         }
       ]
     },
-    "organization": "EDUCO Philippines / TDH",
-    "theme": "Climate & Environment"
+    "organization": "STEP UP Champions",
+    "theme": "Child Abuse, Neglect, Exploitation and Discrimination (CANE+D)",
+    "reachText": "For Project STEPS\n1. Number of Children and Youth : 924\n2. Number of primary and secondary duty bearers: 275\n3. Number of partner school: 15\n4. Number of partner communities/barangays: 15\n5. Indirect participants: 24, 767\nFor Project RESPOND (target)\n1. Number of Children and Youth: 780\n2. Number of primary and secondary duty bearers: 976\n3. Number of partner school: 42\n4. Number of partner communities/barangays: 30"
   },
   {
     "id": 4,
@@ -149,143 +180,187 @@
     "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "ScreenSafe Stories by Violence Ends With Us. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "ScreenSafe Stories addresses the growing risks of online child sexual abuse and exploitation (OCSEA), particularly the challenges parents and caregivers face in recognising online threats and communicating with children about digital safety.\n\nThe project proposes a youth-led series of 60–90-second digital dramas for TikTok and Instagram Reels, using anonymised, real-case-informed scenarios adapted for Southeast Asia audiences.\n\nTargeting parents and caregivers of children aged 8–15, the project aims to strengthen awareness of OCSEA risks, improve parental preparedness, and encourage open parent-child conversations about online safety.\n\nImplemented from August to November 2026, activities include research and creative development, production in October, digital distribution from late October to mid-November, and a post-campaign evaluation in late November. The project aims to support safer digital environments through accessible, engaging, and locally relevant storytelling.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "instagram": "https://www.instagram.com/screensafestories/",
+      "facebook": "https://www.facebook.com/profile.php?id=61593816359309",
+      "tiktok": "https://www.tiktok.com/@screensafestories2?_r=1&_t=ZS-9An3I9obEOo"
     },
-    "organization": "Violence Ends With Us",
-    "theme": "OCSEA"
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "ScreenSafe Stories",
+    "theme": "OCSEA",
+    "reachText": "1. 40 youths from Malaysia\n2. 1 teacher from Malaysia\n3. Coordinated and collaborated with UNICEF, BINA Malaysia, Pag-asa Youth Association Philippines (PYAP), Marulas Chapter and Sunway Performing Arts Club\n2. Instagram campaign 120+ likes, shares and followers combined"
   },
   {
     "id": 5,
     "name": "Her Life, Her Choice",
-    "category": "Child Marriage",
+    "category": "Child, Early and Forced Marriage",
     "logo": "",
     "images": [],
-    "overview": "Her Life, Her Choice by Violence Ends With Us. Theme: Child Marriage. Full exhibit details are still being prepared.",
+    "overview": "Her Life, Her Choice is a youth-led project addressing child, early, and forced marriage (CEFM) in Indonesia and the Philippines, particularly in rural and low-income communities where poverty, social norms, gender inequality, and school dropout contribute to the problem. The project proposes a multi-country documentary and awareness campaign that combines survivor testimonies, expert interviews, and evidence-based information to increase public understanding and encourage dialogue on prevention. The primary target groups are parents and guardians of girls aged 10–17, adolescent girls and boys, educators, and community members. Key outcomes include increased awareness of CEFM, stronger collaboration among youth advocates, and wider public engagement through schools, youth organizations, and digital platforms. The project runs from May to November 2026, with planning, production, post-production, dissemination, and a global launch in November 2026.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "80",
+        "label": "Children & youth"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "socials": {
+      "instagram": "https://www.instagram.com/her.life.her.choice/"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "Her Life, Her Choice quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "In Indonesia and the Philippines, what is the minimum legal age of marriage set by law to protect children from Child, Early, and Forced Marriage (CEFM)?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "18 years old",
+            "15 years old",
+            "16 years old",
+            "21 years old"
           ],
           "correctIndex": 0
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "Through what innovative approach does the youth-led collaboration \"Her Life, Her Choice\" advocate for the prevention of child marriage using emotional and evidence-based storytelling?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "International sports competitions",
+            "Community-based documentary filmmaking and digital awareness campaigns",
+            "Political debates and policy lobbying",
+            "Music concerts and cultural festivals"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "prompt": "Who is the primary grassroots target group for the documentary screenings and educational discussions aimed at transforming social norms?",
+          "choices": [
+            "Foreign tourists in urban areas",
+            "Corporate executives in major cities",
+            "Parents, guardians, and adolescent boys and girls in rural communities",
+            "University professors and researchers"
           ],
           "correctIndex": 2
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "Besides social and cultural norms, what primary economic factor often drives Child, Early, and Forced Marriage (CEFM) in low-income communities?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "High family household income",
+            "Access to free higher education",
+            "Abundance of local job opportunities",
+            "Poverty and viewing marriage as a financial coping strategy"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "prompt": "Which two Southeast Asian countries are collaborating to produce the youth-led documentary project \"Her Life, Her Choice\"?",
+          "choices": [
+            "Indonesia and the Philippines",
+            "Thailand and Vietnam",
+            "Malaysia and Singapore",
+            "Cambodia and Laos"
           ],
           "correctIndex": 0
+        },
+        {
+          "prompt": "Where will the regional documentary \"Her Life, Her Choice\" officially premiere as a primary youth advocacy output?",
+          "choices": [
+            "International Summer Film Festival",
+            "Second Global Ministerial Conference on Ending Violence Against Children",
+            "Regional Youth Esports Championship",
+            "Annual Asian Business Summit"
+          ],
+          "correctIndex": 1
         }
       ]
     },
-    "organization": "Violence Ends With Us",
-    "theme": "Child Marriage"
+    "organization": "Her Life, Her Choice",
+    "theme": "Child, Early and Forced Marriage",
+    "reachText": "1. Children and young people:\nAt least 80 children and young people will be directly engaged through youth-led documentary screenings, discussions, and awareness-raising activities on Child, Early, and Forced Marriage (CEFM).\n\n2. Adults, parents, teachers, and community members:\nAt least 50 adults, including parents, teachers, community members, and local stakeholders, will be engaged in discussions and awareness-raising activities to strengthen community understanding and support for CEFM prevention.\n\n3. Partners, schools, and organisations:\nAt least 5 partner organisations, schools, or community institutions will be engaged through collaboration between the youth teams in the Philippines and Indonesia, their partner organisations, and relevant education and child protection stakeholders.\n\n4. Online reach and engagement:\nAt least 1,000 cumulative online views or reach will be targeted through the digital dissemination of the documentary and campaign materials across social media, partner platforms, and youth networks."
   },
   {
     "id": 6,
     "name": "Eco-Scouts",
-    "category": "Climate & Child Rights",
+    "category": "Environment and Sustainability",
     "logo": "",
     "images": [],
-    "overview": "Eco-Scouts by ChildFund Philippines. Theme: Climate & Child Rights. Full exhibit details are still being prepared.",
+    "overview": "Disasters place children at greater risk of violence, neglect, separation, and emotional distress, yet preparedness efforts often focus on physical safety while overlooking mental health and psychosocial well-being. Prepared Families, Protected Children will expand an existing network of Eco-Scouts and nurture new youth champions across some of the most disaster-prone coastal, riverside, and hillside communities in Quezon and Bicol. Building on the government-led Pamilyang Listo family preparedness approach, children and young people, will lead age-appropriate sessions on disaster preparedness, climate change, child protection, and psychosocial resilience, while engaging parents and caregivers in strengthening family preparedness plans and support systems. Families will also receive practical preparedness materials and emergency kits to put learning into action. Over 12 months, approximately 1,000 individuals will be better equipped to stay safe, manage stress and uncertainty, protect children during emergencies, and recover more quickly from crises. By taking an active role in preparedness and protection, children and youth are not just preparing for the future, they are shaping it.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "socials": {
+      "facebook": "https://facebook.com/reel/1623486688700489/"
+    },
+    "contact": {
+      "email": "GDelarama@childfund.org"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "Eco-Scouts quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What does our project add to the existing Pamilyang Listo disaster preparedness work?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "It focuses only on distributing emergency food and water supplies",
+            "It gives extra attention to families’ emotional and psychosocial readiness before disasters strike",
+            "It builds permanent community evacuation shelters"
           ],
-          "correctIndex": 0
+          "correctIndex": 1
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What should a family agree on before a disater to help keep children safe",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "Let children find their own way to the evacuation centre",
+            "A safe meeting place and trusted adults who will look after the children",
+            "Wait until the disaster happens before making a plan",
+            "A place where children stay alone while adults are busy"
           ],
-          "correctIndex": 2
+          "correctIndex": 1
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "How can you support a child who feels scared after a disaster?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "Tell them to stop crying",
+            "Make them tell everyone what happened",
+            "Leave them alone until they feel better",
+            "Listen calmly and help them connect with a trusted adult"
+          ],
+          "correctIndex": 3
+        },
+        {
+          "prompt": "What is a Child-Friendly Space during an emergency?",
+          "choices": [
+            "A supervised space where children can play, learn, and receive support to feel safe",
+            "A place where children stay without adult supervision",
+            "A storage area for emergency supplies",
+            "A place only for children who have physical injuries"
           ],
           "correctIndex": 0
         }
       ]
     },
-    "organization": "ChildFund Philippines",
-    "theme": "Climate & Child Rights"
+    "organization": "Eco-Scouts",
+    "theme": "Environment and Sustainability",
+    "reachText": "Children and Youth (0-24 y/o): 56,295\nAdults (25+): 26,215\nMulti-sector partners (schools, government, CSOs, private, etc,): 491\nOnline Reach: 434,268"
   },
   {
     "id": 7,
@@ -293,47 +368,42 @@
     "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Secure Shield by Kindernothilfe / PKPA. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "SecureShield is a youth-led project implemented across three locations in Indonesia: Palu, Medan, and Lombok, addressing the vulnerability of children and young people to bullying and online risks, including child grooming and exploitation. The problem is the lack of youth-friendly education and safe spaces to discuss digital safety. Our solution is a youth-led short movie program where children and young people develop creative films based on real issues to educate their peers. The target group is students and youth aged 13-24. Key outcomes include youth engaged as core team, actors, and production crew, schools engaged as filming and screening locations, and educational films produced and screened to promote child protection and safer digital environments. Timeline: Started 23 May, September for production in all cities, and October for screening and educational activities.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "10",
+        "label": "Children & youth"
+      },
+      {
+        "value": "4",
+        "label": "Schools"
+      },
+      {
+        "value": "3",
+        "label": "Educators"
+      },
+      {
+        "value": "10",
+        "label": "People reached"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "instagram": "https://www.instagram.com/yayasanpkpa/"
     },
-    "organization": "Kindernothilfe / PKPA",
-    "theme": "OCSEA"
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Digital Safety Task Force (Palu), Hero of Digital Protection (Medan) and Garda Asa Sasambo (Mataram, Lombok)",
+    "theme": "OCSEA",
+    "reachText": "Overall Project Reach:\nHero of digital protection, medan city.\n1. Reached 10 children and young people through project activities (Aged 14-20).\n2. Engaged 3 facilitators who supported the implementation of the project activities.\n3. Engaged 1 special education school in Medan as part of the project implementation.\n\nDigital Safety Task Force, Palu, City.\n1. Reached 2 children and young people through project activities (Aged 15-21).\n2. Engaged 3 facilitators who supported the implementation of the project activities.\n3. Engaged 2 elementary schools in Palu as part of the project implementation.\n\nGAS Mataram, Lombok City.\n1. Reached 10 children and young people through project activities.\n2. Engaged 3 facilitators who supported the implementation of the project activities.\n3. Engaged 1 special education school in Lombok as part of the project implementation.\n\nTotal Combined:\n- 22 children and young people reached\n- 9 facilitators engaged\n- 4 schools engaged (1 special school Medan, 2 elementary schools Palu, 1 special school Lombok)"
   },
   {
     "id": 8,
@@ -389,95 +459,89 @@
     "category": "Child Labour",
     "logo": "",
     "images": [],
-    "overview": "Gain Line by Violence Ends With Us. Theme: Child Labour. Full exhibit details are still being prepared.",
+    "overview": "Gain Line is a youth-led initiative developed under the Child Labour Thematic Track of the Violence Ends With Us (VEWU). Implemented in Port Moresby, Papua New Guinea, from June to November 2026, the project uses rugby and creative activities to raise awareness about child labour and promote children’s rights. It responds to concerns about children’s vulnerability to harmful labour and the need to help children understand their rights and distinguish between acceptable and unacceptable work for children. The project engages children, including those who are out of school, through interactive learning sessions and recreational activities that encourage learning, friendship, and positive participation. With support from VEWU, community-based volunteers, and Mary Help of Christians Parish, Gain Line has reached approximately 341 children to date.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "341",
+        "label": "Children & youth"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "socials": {
+      "instagram": "https://www.instagram.com/gainline.png?srtk=Y3FnZGxldng0czNk",
+      "facebook": "https://www.facebook.com/share/1HbLTCg6Ro/?mibextid=wwXIfr"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "Gain Line quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What is the main goal of the Gain Line Project?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "To train children to become professional rugby player",
+            "To raise awareness about child labour and promote children's rights",
+            "To encourage children to stop attending school"
           ],
-          "correctIndex": 0
+          "correctIndex": 1
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What is the difference between acceptable work and child labour?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "All work performed by children is child labour",
+            "Child labour includes work that harms children's safety, development, or education",
+            "Children should work instead of going to school"
           ],
-          "correctIndex": 2
+          "correctIndex": 1
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "How does the Gain Line Project help children learn about their rights?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "Through rugby, interactive learning sessions, and creative activities",
+            "Through sports competitions only",
+            "By asking children to work in the community"
           ],
           "correctIndex": 0
         }
       ]
     },
-    "organization": "Violence Ends With Us",
-    "theme": "Child Labour"
+    "organization": "Gain Line (Child Labour Team A)",
+    "theme": "Child Labour",
+    "reachText": "1. Number of children and young aged 5-18 years old: 341 children\n2. Engage with 1 teacher, 3 parish/pastoral staff, 10 youth volunteers aged 19–25.\n3. Coordinate and collaborate with 1 partner organization: Mary Help of Christians Parish.\n4. Gain Line’s Instagram account recorded 5,163 views, with 21 followers. The top-performing post reached approximately 1,600 views, followed by posts with 1,200 and 1,000 views."
   },
   {
     "id": 10,
-    "name": "Project SAFE",
+    "name": "SAFE SCAN",
     "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Project SAFE by Kindernothilfe / CPTSA. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "Project SAFE SCAN addresses the increasing risk of Online Sexual Abuse and Exploitation of Children (OSAEC) and Child Sexual Abuse and Exploitation Materials (CSAEM), particularly the lack of awareness among young people about online risks, safe digital behavior, and reporting mechanisms. It proposes a youth-centered approach through the SAFE SCAN QR-Based Information and Reporting Hub and the Safe Youth Lens Podcast, providing accessible child protection information, peer-to-peer learning, and referral pathways.\n\nThe project targets secondary school learners aged 12–18 in public schools in Liloy, Zamboanga del Norte, with a target of up to 240 learners. Expected outcomes include improved knowledge, digital resilience, help-seeking confidence, and stronger referral pathways. The project runs from July to October 2026.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "4",
+        "label": "Schools"
+      }
+    ],
     "links": [],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
     },
-    "organization": "Kindernothilfe / CPTSA",
-    "theme": "OCSEA"
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Safe Youth Lens",
+    "theme": "OCSEA",
+    "reachText": "1. 240 students\n2. Engaged with several teachers and adults\n3. 4 schools and supported by the organization\n4. Will be posted through online platforms like Facebook"
   },
   {
     "id": 11,
@@ -629,239 +693,207 @@
     "category": "Corporal Punishment",
     "logo": "",
     "images": [],
-    "overview": "PAUSE by Violence Ends With Us. Theme: Corporal Punishment. Full exhibit details are still being prepared.",
+    "overview": "PAUSE (Positive Alternatives to Unsafe & Severe Enforcement) is a youth-led innovation that addresses corporal punishment and harmful disciplinary practices by looking at discipline through the eyes of a child. It recognizes that behind every disciplinary response is a relationship, a childhood experience, and a child who may not always have the words to express how they feel. Inspired by the need to make these experiences heard, PAUSE creates a space for parents, caregivers, and other adults to reflect on their own childhoods, understand how these experiences shape their responses, and consider how children may experience their actions. Through guided reflection, multilingual content, and the Circle of Change, PAUSE complements existing parenting programs and community-based child protection initiatives rather than replacing them. It encourages adults to choose more positive responses, one moment at a time.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
-    "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "stats": [
+      {
+        "value": "20",
+        "label": "Children & youth"
+      },
+      {
+        "value": "60",
+        "label": "Parents"
+      }
+    ],
+    "links": [
+      {
+        "label": "pause2026.github.io",
+        "url": "https://pause2026.github.io/VEWU_PAUSE/"
+      }
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/valenzuela_digichamps/",
+      "facebook": "https://web.facebook.com/ValenzuelaDigichamps"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "PAUSE quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What does PAUSE stand for?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "Positive Alternatives to Unsafe & Severe Enforcement",
+            "Parents Always Understand and Support Everyone",
+            "Promoting Awareness and Understanding of Safe Education"
           ],
           "correctIndex": 0
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What is one purpose of PAUSE?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "To teach children to avoid making mistakes",
+            "To help adults reflect on their experiences and explore positive alternatives to harmful discipline",
+            "To teach parents to punish children more consistently"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "prompt": "What can a caregiver do when a child makes a mistake?",
+          "choices": [
+            "Use physical punishment to make sure the child remembers",
+            "Ignore the child completely",
+            "Stay calm, listen to the child, and guide them toward a better choice"
           ],
           "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
         }
       ]
     },
-    "organization": "Violence Ends With Us",
-    "theme": "Corporal Punishment"
+    "organization": "PAUSE",
+    "theme": "Corporal Punishment",
+    "reachText": "1. Youth Team:20 young people aged 15–20 from the PAUSE Team and Valenzuela DigiChamps participated in developing and organizing the youth-led innovation.\n\n2. Direct Community Reach: Conducted face-to-face sessions reaching 60 parents, 40 Early Childhood Care and Development (ECCD) teachers, and 110 social and barangay workers, for a total of 210 participants.\n\n3. Community Distribution: Distributed 1,500 PAUSE cards through parenting programs across 33 barangays in Valenzuela City.\n\n4. School Collaboration: Collaborated with General Tiburcio De Leon National High School to distribute 2,000 PAUSE cards during a Parent-Teacher Conference.\n\n- Reach: 3,500 PAUSE cards distributed across community parenting programs and a school partnership\n\n5. Online Engagement: PAUSE website: https://pause2026.github.io/VEWU_PAUSE/. Recorded responses from 37 respondents across the Philippines (30), Cambodia (5), Vietnam (1), and other locations (1)."
   },
   {
     "id": 15,
-    "name": "Balmanch / Children-led District Network",
+    "name": "Mica to Microphones (Balmanch)",
     "category": "Child Labour",
     "logo": "",
     "images": [],
-    "overview": "Children-led District Network by Terre des Hommes Netherlands. Theme: Child Labour. Full exhibit details are still being prepared.",
+    "overview": "1.Introduction:\nBalmanch (Children’s forum) is the collective voices of children through a 3-layered structure (village level >> Cluster Level >>> District level) across 106 villages with 4,560 children (10-18 years age). Balmanch/ Balmanch networks play a defining role in prevention of worst forms of child labour as well as prevention of relapse of child labour through synergistic collaborative efforts with diverse range of stakeholders.\n\n2. How do Balmanch/Balmanch networks function?\n2.1: Balmanch (village level) is nurtured to develop collective voices in safeguarding their rights and assume the role of agents of change. It is facilitated to build upon 4 pillars; a) Play together, b) Learn together, c) Influence together and d) Grow together. In addition, Balmanch is also equipped to acquire life skills, advocacy and communication skills, enabling conditions to access quality educational services/ opportunities for academic excellence, developing confidence to present their problems/concerns to the duty bearers for a safe and protective environment in schools and access to social protection packages.\n\n2.2: Balmanch Networks (Cluster level and District level)\nTo strengthen the collective voices of children, Balmanch (Village level children forum) from neighbourhood villages were encouraged to form 15 cluster level Balmanch networks. These cluster level Networks immensely contributed for exchange of learnings among constituent Balmanch and building upon the shared best practices as well effectively communicating the problems/ concerns with the duty bearers.Cluster Networks of works of Balmanch were connected with District Level Blamanch Networks. District Level Balmanch Networks effectively presented the issues of children (safety in school, access to quality education and unresolved difficulties in accessing the social protection packages as well as ensuring increased level of proactiveness for village level and cluster level duty bearers.\n\n3.0: What have been key impacts in 2025-2026?\nBalmanch/ Balmanch networks have been successful on following aspects as under:\nEmergence of vibrant Balamnch and Balamanch networks.\n95% of children were successful in annual board examinations.\n72% of adolescent girls (1,440/2001) accessed government scholarships to continue their school education up to 12th standards and beyond.\n21 Government pre-school centres were transformed into model learning centres.\n15 schools were equipped with safe and protective learning conditions (gender segregated toilets, safe drinking water, mid day meal and peripheral protection).\n12 schools were provisioned with adequate nr of school teachers and ensured full functional status of 1 senior secondary school.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "20",
+        "label": "Children & youth"
+      }
+    ],
     "links": [],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "contact": {
+      "email": "anne@childrenofindia.in"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Child Labour"
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Mica to Microphones",
+    "theme": "Child Labour",
+    "reachText": "Children (10-18 and young people aged 9-12 years old: 20 children"
   },
   {
     "id": 16,
-    "name": "SAFE Together",
+    "name": "Safe Together",
     "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "SAFE Together by Asia Joining Forces. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "SafeTogether is a youth-led online safety campaign across Asia, created by young people in partnership with Asia Joining Forces (AJF)—including ChildFund International, Plan International, Save the Children International, SOS Children’s Villages International, Terre des Hommes International Federation, World Vision International, and Child Rights Coalition Asia—to promote a digital world free from hate speech and violence where children can make safe, informed, and empathetic choices online.\n\nAt the heart of this initiative lies a simple but transformative principle: children and youth are not just beneficiaries of protection—they are co-creators of solutions. Through AJF’s country partners and wider networks, young people were equipped with knowledge, mentored by regional and national advocacy, participation, and communication experts and supported to design campaign materials and key advocacy messages. This ensures that outreach is grounded in real experiences and speaks not only to peers, but also to parents, caregivers, teachers, and policymakers.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
-    "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "stats": [
+      {
+        "value": "6",
+        "label": "Children & youth"
+      },
+      {
+        "value": "50",
+        "label": "Parents"
+      }
+    ],
+    "links": [
+      {
+        "label": "crcasia.org",
+        "url": "https://www.crcasia.org/"
+      }
+    ],
+    "socials": {
+      "instagram": "https://www.instagram.com/crcasia/",
+      "facebook": "https://www.facebook.com/crcasia",
+      "linkedin": "https://www.linkedin.com/company/child-rights-coalition-asia",
+      "youtube": "https://www.youtube.com/@CRCAsia",
+      "tiktok": "https://www.tiktok.com/@crc.asia"
     },
-    "organization": "Asia Joining Forces",
-    "theme": "OCSEA"
+    "contact": {
+      "email": "cmorales@crcasia.org"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Safe Together",
+    "theme": "OCSEA",
+    "reachText": "1. 6 children and youth co-creators across the region who bring bold ideas, lived experience, and creativity to the mission of making the internet safer for children and youth.\n2. Engaged more than 50 parents and caregivers, 550+ educators across 9 countries in Asia through child online safety webinars and workshops that aim to equip parents, caregivers, and teachers with essential digital literacy skills so they can better support young people\nwhen needed, recognizing their important role in children's lives.\n3. This campaign is a collaborative effort of young cocreators and Asia Joining Forces (composed of ChildFund International, Plan International, Save the Children International, SOS Children’s Villages International, Terre des Hommes International Federation, World Vision International, and Child Rights Coalition Asia) with the support of Global Joining Forces through Global Action Project Campaign\n4. Nearly 300,000 views and impressions and around 3000+ engagements for #SafeTogether content across Facebook, Instagram, LinkedIn, and TikTok"
   },
   {
     "id": 17,
-    "name": "Hearts On, Hands Off",
+    "name": "Hands Off, Hearts On",
     "category": "Corporal Punishment",
     "logo": "",
     "images": [],
-    "overview": "Hearts On, Hands Off by Violence Ends With Us. Theme: Corporal Punishment. Full exhibit details are still being prepared.",
+    "overview": "Hands Off, Hearts On is a youth-led regional podcast and advocacy project developed to challenge the normalisation of corporal punishment and promote positive, non-violent approaches to guiding children. The project responds to the continued intergenerational use of harmful discipline practices, which may be influenced by learned behaviour, family expectations, stress and limited awareness of practical alternatives. Our solution is an eight-episode podcast series led by young people from Singapore, Thailand and the Philippines, featuring youth, educators, advocates and practitioners. The project targets young people, parents, caregivers, educators and wider communities across the Asia-Pacific. Key outcomes include increased awareness, reflection on harmful norms, practical knowledge of positive discipline and regional youth engagement. The project was developed following the 2026 Violence Ends With Us Youth-Led Summit and implemented through research, guest engagement, podcast production, publication and outreach throughout 2026.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "instagram": "https://www.instagram.com/hands.off_hearts.on?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
     },
-    "organization": "Violence Ends With Us",
-    "theme": "Corporal Punishment"
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Hands Off, Hearts On",
+    "theme": "Corporal Punishment",
+    "reachText": "https://docs.google.com/document/d/1y3Z4xCgEX0pP-7kA98s7bnsAPL-2MhUEDkeZ02Q__q4/edit?usp=sharing"
   },
   {
     "id": 18,
-    "name": "Red Ant Youth Movement",
-    "category": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights",
+    "name": "RED ANT",
+    "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Red Ant Youth Movement by Terre des Hommes Netherlands. Theme: Child Exploitation, Adolescent Sexual and Reproductive Health and Rights. Full exhibit details are still being prepared.",
+    "overview": "RED ANT : Resilient, Empowered, and Determined Advocates for a New Tomorrow is a youth-led movement initiated by WYESHR in Nepal in 2021. It responds to growing online and offline risks faced by children and young people, particularly Online Child Sexual Exploitation and Abuse (OCSEA), while recognising that young people themselves can be powerful agents of prevention and change. RED ANT equips young people to learn, act, lead, mentor and pass the torch through peer education, child clubs, community engagement, online-safety initiatives, referrals and advocacy. By August 2026, the movement had reached 5,070 children and young people through peer-to-peer engagement, 3,592 children through community schools and 2,959 parents, 200 community police, alongside 145 phone counselling and 121 case referrals. RED ANT has 2,643 members all over Nepal where 204 are active advocates. It has developed through four generations of youth leadership The movement received an Honourable Mention at the 13th McGill International Cellphilm Festival and was featured by Kantipur Media Group, increasing national visibility of its youth-led approach.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "5070",
+        "label": "Children & youth"
+      },
+      {
+        "value": "2959",
+        "label": "Parents"
+      },
+      {
+        "value": "300",
+        "label": "Educators"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "facebook": "https://www.facebook.com/RedAntMovement.Wyeshr/"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights"
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "RED ANT Movement (WYESHR)",
+    "theme": "OCSEA",
+    "reachText": "1.Young people aged 19- 25 years old reached through RED ANT's peer-to-peer engagement: 5,070 young people\n\n2.Children and young people aged 12-18 years old reached through community school : 3,592\n\n3. Active youth advocates within the wider RED ANT ecosystem : 204\n\n4.Young people connected to the broader RED ANT ecosystem: 2,643\n\n5. 13 Child Clubs established as spaces for child participation, peer learning and leadership and 5 RED ANT mother Group and 2 RED ANT father Group.\n\n6. Engaged with 2959 parents aged 30- 50, 300 teachers, 200 Community police.\n\n7. Phone counselling -145 involving people aged 13–47 years.\n\n8. Case referrals- 121 supported, comprising 45 males and 76 females, aged 15–39 years.\n\nDigital Recognition and visibility\n\nRED ANT was also featured by Kantipur Media Group, Nepal's largest media conglomerate, which operates Kantipur Daily, The Kathmandu Post, Kantipur Television, Radio Kantipur and other platforms. Kantipur\n\n1.International recognition:\n Honourable Mention – 13th McGill International Cellphilm Festival\n\n2.National media recognition:\nFeatured by Kantipur Media Group\n\n3.Policy advocacy:\nMemorandum submitted to the relevant provincial ministry responsible for children, women and senior citizens in Sudurpashchim Province."
   },
   {
     "id": 19,
@@ -869,47 +901,25 @@
     "category": "Child Labour",
     "logo": "",
     "images": [],
-    "overview": "YOUNG Hands by Terre des Hommes Netherlands. Theme: Child Labour. Full exhibit details are still being prepared.",
+    "overview": "Where do old phones, televisions and other electronic devices go, and where might children become involved along the way? This youth-led, research maps the e-waste journey in Eastern Samar, from collection and repair to dismantling, recovery and disposal. Working with community members and stakeholders, young researchers explored children’s experiences, household responsibilities, health and safety risks, livelihoods, and the roles of different actors in the e-waste chain. Their findings highlight how children’s involvement can be shaped by family circumstances, local practices and gaps in safer waste management. The research calls for coordinated action that protects children from hazardous work, supports workers and families, strengthens local systems, and keeps children’s voices at the center of solutions.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "facebook": "https://www.facebook.com/share/18rLwQ5y3L/"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Child Labour"
+    "contact": {
+      "email": "younghands2024@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "YOUNG Hands",
+    "theme": "Child Labour",
+    "reachText": "1. Children and young people;\nMale aged 12-18: 8\nFemale aged 12-18 : 10\n\n2. Adults and stakeholders\nMale Parents aged 38-67: 5\nFemale Parents aged 35-49: 6\nService providers/ Local Government Unit:8\nE-waste Workers & Collectors: 8\n\n3. Number of partners, schools, or organisations\nCollaborated with TdH, Center for Empowerment and Development in Eastern Visayas Inc. (CoPE Inc.), 1 youth organization (YOUNG Hands), and coordinated with the Local Government Unit of Borongan City, Municipality of Maydolong, and Hernani."
   },
   {
     "id": 20,
@@ -917,191 +927,152 @@
     "category": "Corporal Punishment",
     "logo": "",
     "images": [],
-    "overview": "Positive Discipline Champions by ChildFund International. Theme: Corporal Punishment. Full exhibit details are still being prepared.",
+    "overview": "Positive Discipline Champions\n\nThe Positive Discipline Champions initiative, led by AYEVAC with the support of ChildFund Sri Lanka, aims to reduce corporal punishment and promote positive, non-violent discipline in Siyabalanduwa, Madulla and Kataragama, Monaragala District. Drawing on CDF’s experience, the project builds on previous work with government stakeholders, parents, children and preschool teachers through workshops, awareness sessions and teacher training. Cascade training has helped extend positive discipline practices to other schools. The initiative aims to train 40 youth ambassadors, engage 500 children, train 100 parents and develop an online Positive Discipline Toolkit. Through youth leadership, positive parenting and community engagement, the project seeks to promote child rights and create safer, violence-free homes, schools and communities where every child is treated with dignity and respect.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "socials": {
+      "facebook": "https://web.facebook.com/me/"
+    },
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "Positive Discipline Champions quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What is Positive Discipline?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "Punishing children for their mistakes",
+            "Guiding children in a positive and non-violent way"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "prompt": "What is the main goal of the Positive Discipline Champions project?",
+          "choices": [
+            "To promote positive discipline and empower youth as champions of child rights",
+            "To teach children to obey through punishment"
           ],
           "correctIndex": 0
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "How many youth ambassadors will be trained under this project?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "20 youth ambassadors",
+            "40 youth ambassadors"
           ],
-          "correctIndex": 2
+          "correctIndex": 1
         },
         {
-          "prompt": "Where can you leave a heart?",
+          "prompt": "How many parents will receive positive parenting support?",
           "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
+            "100 parents",
+            "200 parents"
           ],
           "correctIndex": 0
         }
       ]
     },
-    "organization": "ChildFund International",
-    "theme": "Corporal Punishment"
+    "organization": "AYEVAC",
+    "theme": "Corporal Punishment",
+    "reachText": "Number of children or young people - 150\nNumber of adults, parents, teachers, or community members -100\nNumber of partners, schools, or organizations- 8\nOnline reach or engagement--WhatsApp groups for community."
   },
   {
     "id": 21,
-    "name": "Tiger - Empower Chatbot",
-    "category": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights",
+    "name": "Empower Chatbot",
+    "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Tiger - Empower Chatbot by Terre des Hommes Netherlands. Theme: Child Exploitation, Adolescent Sexual and Reproductive Health and Rights. Full exhibit details are still being prepared.",
+    "overview": "A youth-designed, AI-powered chatbot available on Telegram that provides confidential, age-appropriate Safety Tips, SHRHR information in local languages. It includes a referral system to nearby health services and other service providers. The innovation aims to bridge the information gap for adolescents and disabled-child , reduce stigma around SRHR topics, and increase access to accurate, non-judgmental information.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "9",
+        "label": "Children & youth"
+      },
+      {
+        "value": "10",
+        "label": "Schools"
+      }
+    ],
     "links": [],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "contact": {
+      "email": "b.kefelegn@tdh.nl"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights"
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Tiger",
+    "theme": "OCSEA",
+    "reachText": "1. Children aged 14-17: 9 children\n2. Engaged with 10 adults to support the innovations including psychologists, social workers, lawyers and others\n3. Emmanuel Development Association (EDA) supported with training and developing the chatbot, MoWSA and other government ministries supported through offering technical support\n4. Projected to reach more than 2000 children and coordinate through 10 schools; but is still in a trial phase."
   },
   {
     "id": 22,
-    "name": "Simba - Our Voices Matter",
-    "category": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights",
+    "name": "Time to Play",
+    "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Simba - Our Voices Matter by Terre des Hommes Netherlands. Theme: Child Exploitation, Adolescent Sexual and Reproductive Health and Rights. Full exhibit details are still being prepared.",
+    "overview": "Time to Play is a child-centred project implemented by Action for Children in Conflict (AfCiC) in partnership with Terre des Hommes Netherlands (TdH NL) in Thika, Kiambu County, Kenya. The project responds to the limited availability of safe and inclusive spaces for children to play, learn, express themselves and build social skills, particularly in low-income communities where children face risks of exploitation, abuse, child labour and other protection concerns. The project uses safe play, sports, creative activities, social skills learning and Child Rights Clubs as practical solutions for strengthening children's resilience, participation and protection. It targets children and young people, including children with disabilities, while engaging parents, caregivers, teachers and community actors. Key outcomes include increased access to safe play, stronger child participation, improved knowledge of child rights and strengthened community-based child protection mechanisms.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "1413",
+        "label": "Children & youth"
+      }
+    ],
     "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "socials": {
+      "facebook": "https://www.facebook.com/action-for-children-in-conflict"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Child Exploitation, Adolescent Sexual and Reproductive Health and Rights"
+    "contact": {
+      "email": "violenceendswithus@gmail.com"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Simba",
+    "theme": "OCSEA",
+    "reachText": "1. Children and young people aged 6-17 years old: 1413 children. 668 Boys and 745 Girls\n2. Teachers/counsellors/Child Protection Volunteers 70,Parent champions 48.\n3. Coordinate and collaborate with Terre des Hommes Netherlands, Kiambu County Departments of Children Services and Education, participating schools, teachers, parents and caregivers, community leaders, child protection volunteers, coaches, mentors, health and psychosocial service providers, faith-based and community-based organisations, and child-led structures to strengthen child protection, participation, safeguarding and access to safe and inclusive play."
   },
   {
     "id": 23,
-    "name": "C4C",
-    "category": "Climate Change & Child Rights",
+    "name": "Children for Change (C4C)",
+    "category": "Multiple forms of violence against children",
     "logo": "",
     "images": [],
-    "overview": "World Vision. Full exhibit details are still being prepared.",
+    "overview": "Children for Change (C4C) strengthens Child-led Research as a pathway for children to generate evidence and solutions to end violence against children (EVAC). Building on World Vision’s tested child-led research methodology and regional models such as CHAMP (Child-led Advocacy and Meaningful Participation) and Young Minds CAMP, children and young people identified priority EVAC issues, develop research questions, gather and analyse evidence with peers, and turn findings into recommendations for advocacy and dialogue with decision-makers. The project enga ged children and adolescents as researchers and advocates while involving parents, schools, communities, partners and decision-makers in responding to their evidence. Ultimately, the initiative aimed to move from children’s lived experience, to child-led evidence, to child-led solutions and influence, strengthening meaningful participation and accountability.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
     "stats": [],
-    "links": [],
+    "links": [
+      {
+        "label": "wvi.org",
+        "url": "https://www.wvi.org/sites/default/files/2020-06/DEAR%20WVI%20Child%20led%20report%20FINAL.pdf"
+      }
+    ],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "contact": {
+      "email": "ariel_odtojan@wvi.org"
     },
-    "organization": "World Vision",
-    "theme": "Climate Change & Child Rights"
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Children for Change Global Network",
+    "theme": "Multiple forms of violence against children",
+    "reachText": "Youth-Led Solution Statistics\n• Children/young people reached: 1,869 research participants ages 12-17, supported by 96 child researchers across six countries.\n• Adults/parents/community members reached: 36 adults directly engaged in the research.\n• Partners/schools/organisations engaged: World Vision International,\nAdditional evidence of scale: CHAMP engaged 15 youth leaders from five countries, who subsequently led 10 workshops reaching 214 peers. Young Minds CAMP involved 28 young leaders from six countries in child/youth-led research."
   },
   {
     "id": 24,
