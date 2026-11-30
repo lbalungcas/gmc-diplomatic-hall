@@ -366,8 +366,8 @@ const WORLD_BOUNDS = {
 
 // Interactive Venue Hotspots
 const HOTSPOTS = {
-  commitmentWall: { x: FOYER.policyWall.x, z: FOYER.policyWall.z + 1.1, radius: 2.8, title: "Policy & Pledge Wall", action: "Post a pledge", modal: "pledge-modal" },
-  mediaHub: { x: FOYER.mediaHub.x, z: FOYER.mediaHub.z, radius: 2.6, title: "Youth Media Hub & Photo Wall", action: "Open venue guide", modal: "desk-modal" },
+  commitmentWall: { x: FOYER.policyWall.x, z: FOYER.policyWall.z + 1.1, radius: 2.8, title: "Policy & Pledge Wall", action: "View commitments", modal: "pledge-modal" },
+  mediaHub: { x: FOYER.mediaHub.x, z: FOYER.mediaHub.z, radius: 2.6, title: "Youth Media Hub & Photo Wall", action: "Browse event photos", modal: "gallery-modal" },
   podium: { x: hallLayout.stageSet.lectern[0] - 1.3, z: STAGE.zFront + 0.75, radius: 1.5, title: "Speaker Lectern", action: "Step up to the lectern", modal: "podium" },
   stageScreen: { x: LED.cx, z: STAGE.zFront + 0.6, radius: 3.0, title: "Main Stage LED Wall", action: "Open theater view", modal: "stage-modal" },
 };
@@ -1435,7 +1435,7 @@ function pickTV(ndcX = 0, ndcY = 0, maxDist = TV_AIM_DISTANCE) {
 function openTV(tv) {
   if (!tv) return;
   if (tv.boothId) {
-    openBoothModal(tv.boothId);
+    openBoothModal(tv.boothId, { tab: 'tab-media', playWithSound: true });
   } else if (tv.orgId) {
     openOrganizerModal(tv.orgId, { playWithSound: true });
   }
@@ -1742,7 +1742,7 @@ function setupPolicyWall() {
 }
 
 function formatPledgeStamp(p) {
-  const who = (p && p.by) ? String(p.by).slice(0, 18) : 'Delegate';
+  const who = (p && p.by) ? String(p.by).slice(0, 18) : 'Commitment';
   if (!p || !p.ts) return who;
   const d = new Date(p.ts);
   if (Number.isNaN(d.getTime())) return who;
@@ -1790,10 +1790,10 @@ function updatePolicyWallTexture() {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#10b981';
   ctx.font = 'bold 21px "Outfit", sans-serif';
-  ctx.fillText(isTouchDevice ? '● LIVE BOARD • TAP TO ADD YOURS' : '● LIVE BOARD • PRESS [E] TO ADD YOURS', w - 64, 62);
+  ctx.fillText(isTouchDevice ? '● LIVE BOARD • TAP TO VIEW · ADD VIA /commit/' : '● LIVE BOARD • PRESS [E] · ADD VIA /commit/', w - 64, 62);
   ctx.fillStyle = '#e2e8f0';
   ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`${pledges.length} pledge${pledges.length === 1 ? '' : 's'} posted${overflow ? ` • ${shown.length} newest shown, +${overflow} more in the pop-up` : ''}`, w - 64, 94);
+  ctx.fillText(`${pledges.length} commitment${pledges.length === 1 ? '' : 's'}${overflow ? ` • ${shown.length} newest shown, +${overflow} more in the pop-up` : ''}`, w - 64, 94);
   ctx.textAlign = 'left';
 
   // Sticky grid (newest first, top-left)
@@ -2049,8 +2049,9 @@ function connectPresenceServer() {
       }
       if (data.count) updateOnlineCount(data.count);
       if (data.screen && data.screen.src) currentVideoId = extractYouTubeId(data.screen.src);
-      // Shared wall: the server keeps every pledge posted while it has been running.
-      if (Array.isArray(data.pledges) && data.pledges.length) addPledges(data.pledges);
+      // Live /commit/ approvals take priority; hall seed pledges are only an offline fallback.
+      if (Array.isArray(data.commitments)) applyLiveCommitments(data.commitments);
+      else if (Array.isArray(data.pledges) && data.pledges.length) addPledges(data.pledges);
       if (data.engagement) applyEngagementMap(data.engagement);
       maybeEmitPageView();
     },
@@ -2084,10 +2085,23 @@ function connectPresenceServer() {
       }
     },
     onPledge: (pledge) => {
+      // Legacy hall sticky notes — ignored once live commitments are driving the wall.
+      if (Array.isArray(liveCommitments) && liveCommitments.length) return;
       if (pledge && pledge.text) {
         const added = addPledges([pledge]);
         if (added > 0) showToast('A new pledge was posted to the Commitment Wall.', { icon: '📌', type: 'success' });
       }
+    },
+    onCommitment: (commitment) => {
+      if (!commitment || !commitment.text) return;
+      const before = Array.isArray(liveCommitments) ? liveCommitments.length : 0;
+      upsertLiveCommitment(commitment);
+      if ((liveCommitments?.length || 0) > before) {
+        showToast('A new commitment was approved on the wall.', { icon: '📌', type: 'success' });
+      }
+    },
+    onCommitments: (items) => {
+      applyLiveCommitments(items);
     },
     onHeart: (heart) => {
       // Legacy delta broadcasts — prefer booth_engagement when available.
@@ -2286,11 +2300,22 @@ function setupControls() {
 
     // A modal is open: only modal-related shortcuts.
     if (openModals.size > 0) {
+      if (!document.getElementById('gallery-lightbox')?.classList.contains('hidden')) {
+        if (e.code === 'Escape') { e.preventDefault(); closeGalleryLightbox(); return; }
+        if (e.code === 'ArrowLeft') { e.preventDefault(); stepGalleryLightbox(-1); return; }
+        if (e.code === 'ArrowRight') { e.preventDefault(); stepGalleryLightbox(1); return; }
+      }
       switch (e.code) {
         case 'Escape': closeAllModals(); break;
         case 'KeyP': togglePassportModal(); break;
         case 'KeyT': toggleTeleportModal(); break;
         case 'KeyM': toggleSound(); break;
+        case 'ArrowLeft':
+          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepGalleryLightbox(-1); }
+          break;
+        case 'ArrowRight':
+          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepGalleryLightbox(1); }
+          break;
       }
       return;
     }
@@ -2896,8 +2921,9 @@ function handleInteract() {
     if (activeTarget.modal === 'podium') {
       sitDownOnChair(LECTERN_SPOT);
     } else if (activeTarget.modal === 'pledge-modal') {
-      renderPledges();
-      openModal('pledge-modal');
+      openCommitmentWallModal();
+    } else if (activeTarget.modal === 'gallery-modal') {
+      openEventGallery();
     } else if (activeTarget.modal === 'stage-modal') {
       openStageTheater();
     } else if (activeTarget.modal === 'org-modal') {
@@ -3011,6 +3037,9 @@ function closeModal(id) {
   }
   if (id === 'org-modal') {
     stopPopupVideo($('org-tv-video'));
+  }
+  if (id === 'gallery-modal') {
+    closeGalleryLightbox();
   }
 
   if (openModals.size === 0) {
@@ -3260,6 +3289,44 @@ function renderStats(stats, grid = $('modal-stats-grid')) {
   });
 }
 
+function hasReachStats(stats) {
+  return Array.isArray(stats) && stats.some((s) => s && (s.value !== undefined || s.label));
+}
+
+function hasContactDetails(info = {}) {
+  const links = Array.isArray(info.links) ? info.links : [];
+  const socials = info.socials && typeof info.socials === 'object' ? Object.keys(info.socials) : [];
+  const contact = info.contact || {};
+  return links.length > 0 || socials.length > 0 || !!(contact.email || contact.phone);
+}
+
+/** Shared marketplace stub quizzes stay hidden until a booth gets its own questions. */
+function hasRealBoothQuiz(quiz) {
+  if (!quiz || !Array.isArray(quiz.questions) || quiz.questions.length === 0) return false;
+  if (quiz.custom === true) return true;
+  if (quiz.title === 'Quick quiz') return false;
+  const first = quiz.questions[0]?.prompt || '';
+  if (first === 'What is this marketplace showcasing?') return false;
+  return true;
+}
+
+function renderActionPhotos(images) {
+  const grid = $('modal-action-photos-grid');
+  const empty = $('modal-action-photos-empty');
+  if (!grid || !empty) return;
+  grid.innerHTML = '';
+  const list = Array.isArray(images) ? images.filter((src) => typeof src === 'string' && src.trim()) : [];
+  empty.classList.toggle('hidden', list.length > 0);
+  list.forEach((src, idx) => {
+    const img = document.createElement('img');
+    img.className = 'action-photo';
+    img.src = src;
+    img.alt = `Action photo ${idx + 1}`;
+    img.loading = 'lazy';
+    grid.appendChild(img);
+  });
+}
+
 function safeUrl(url) {
   try {
     const u = new URL(String(url), window.location.origin);
@@ -3270,6 +3337,7 @@ function safeUrl(url) {
 function renderLinksAndSocials(info) {
   const linksBox = $('modal-links-box');
   const socialsBox = $('modal-socials-box');
+  const contactEmpty = $('modal-contact-empty');
   linksBox.innerHTML = '';
   socialsBox.innerHTML = '';
 
@@ -3325,6 +3393,8 @@ function renderLinksAndSocials(info) {
     });
     socialsBox.appendChild(a);
   }
+
+  if (contactEmpty) contactEmpty.classList.toggle('hidden', hasContactDetails(info));
 }
 
 function activateTab(tabId) {
@@ -3360,10 +3430,6 @@ function activateTab(tabId) {
 }
 
 function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false } = {}) {
-  // Project Media and Quiz are switched off for now (the tab bar is hidden in game/index.html), so a
-  // booth always opens on Overview with its pitch, and the quiz badges stay hidden.
-  tab = 'tab-overview';
-  playWithSound = false;
   const firstVisit = !visitedBooths.has(boothId);
   visitedBooths.add(boothId);
   saveSet('gmc_visited_booths', visitedBooths);
@@ -3375,23 +3441,28 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
   currentBoothId = boothId;
   const boothInfo = boothsData.find(b => b.id === boothId) || {};
   const boothMeta = BOOTH_POSITIONS[boothId] || {};
+  const realQuiz = hasRealBoothQuiz(boothInfo.quiz);
 
   $('modal-booth-id').textContent = pad2(boothId);
   $('modal-booth-title').textContent = boothInfo.name || boothMeta.title;
   $('modal-booth-category').textContent = [boothInfo.organization && boothInfo.organization !== boothInfo.name ? boothInfo.organization : null, boothInfo.theme || boothMeta.category].filter(Boolean).join(' · ');
-  $('modal-overview-text').textContent = boothInfo.overview && !boothInfo.placeholder
-    ? boothInfo.overview
-    : "This youth-led satellite innovation team delivers scalable solutions tackling systemic environmental and social challenges. Full project details will appear here once the exhibitor publishes them.";
+
+  const hasOverviewCopy = !!(boothInfo.overview && !boothInfo.placeholder);
+  $('modal-overview-text').textContent = hasOverviewCopy ? boothInfo.overview : 'Details coming soon.';
   const boothName = boothInfo.name || boothMeta.title;
   // From the booth itself (not from its TV, which plays the TV loop instead) the pitch starts at once.
   const hasPitch = showBoothPitch(boothId, boothName, { play: tab === 'tab-overview' });
   if (hasPitch && tab === 'tab-overview') emitAnalytics('intro_play', { boothId });
-  // The "still setting up" note and stand-in summary only make sense for a booth with nothing to show.
-  const placeholderOnly = !!boothInfo.placeholder || !boothInfo.overview;
-  $('modal-placeholder-note').classList.toggle('hidden', !placeholderOnly || hasPitch);
-  $('modal-overview-text').parentElement.classList.toggle('hidden', placeholderOnly && hasPitch);
-  $('modal-quiz-pill').classList.add('hidden');
-  $('quiz-tab-dot').classList.toggle('on', !quizPassed.has(boothId) && !!(boothInfo.quiz && boothInfo.quiz.questions && boothInfo.quiz.questions.length));
+
+  // Keep About / Reach / Contact visible even when a pitch is playing. Soft amber note only when
+  // there is neither real overview copy nor a pitch to focus on.
+  $('modal-placeholder-note').classList.toggle('hidden', hasOverviewCopy || hasPitch);
+  $('modal-about-box')?.classList.remove('hidden');
+  const statsEmpty = $('modal-stats-empty');
+  const hasStats = hasReachStats(boothInfo.stats);
+  if (statsEmpty) statsEmpty.classList.toggle('hidden', hasStats);
+  $('modal-quiz-pill').classList.toggle('hidden', !(realQuiz && quizPassed.has(boothId)));
+  $('quiz-tab-dot').classList.toggle('on', realQuiz && !quizPassed.has(boothId));
 
   // The team's poster (the one on the booth easel) at full size, where there is one.
   const screenImg = $('modal-screen-img');
@@ -3409,6 +3480,7 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
 
   renderStats(boothInfo.stats);
   renderLinksAndSocials(boothInfo);
+  renderActionPhotos(boothInfo.images);
   renderQuiz(boothInfo.quiz, boothId);
   refreshBoothEngagementUI(boothId);
   activateTab(tab);
@@ -3417,6 +3489,7 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
     const tvVideo = $('modal-tv-video');
     loadPopupVideo(tvVideo, boothScreenVideoSrc(boothId), { play: true, poster: `/textures/booth_${pad2(boothId)}_screen.png` });
     emitAnalytics('intro_play', { boothId });
+    showToast(`${boothName} booth TV — now playing with sound.`, { icon: '📺' });
   }
 
   $('modal-next-booth-btn').classList.toggle('hidden', nearestUnvisitedBooth() === null);
@@ -3620,16 +3693,21 @@ function renderQuiz(quiz, boothId) {
   const container = $('quiz-questions-list');
   const resultEl = $('quiz-result');
   const desc = $('quiz-desc');
+  const empty = $('modal-quiz-empty');
   container.innerHTML = '';
   resultEl.classList.add('hidden');
   resultEl.classList.remove('pass', 'fail');
   resultEl.innerHTML = '';
 
-  if (!quiz || !quiz.questions || quiz.questions.length === 0) {
+  if (!hasRealBoothQuiz(quiz)) {
     $('quiz-title').textContent = 'Booth Challenge';
-    desc.textContent = 'No quiz is active for this exhibit yet. Feel free to explore the project media!';
+    desc.classList.add('hidden');
+    if (empty) empty.classList.remove('hidden');
     return;
   }
+
+  desc.classList.remove('hidden');
+  if (empty) empty.classList.add('hidden');
 
   const total = quiz.questions.length;
   const passScore = Math.min(total, Math.max(1, quiz.passScore || total));
@@ -3711,8 +3789,8 @@ function renderQuiz(quiz, boothId) {
   }
 }
 
-// --- Commitment Wall Pledges ---
-// Seed pledges so the wall never looks empty. ids are stable so merging with the server list dedupes.
+// --- Commitment Wall (live /commit/ approvals + seed fallback) ---
+// Seed pledges so the wall never looks empty offline. Live approved commitments replace them.
 const DEFAULT_PLEDGES = [
   { id: 'seed-1', text: "Clean Energy for every public high school!", color: "#fef08a", by: 'GMC Youth Council' },
   { id: 'seed-2', text: "Zero-waste community youth hubs in Manila.", color: "#bbf7d0", by: 'Delegate, PH' },
@@ -3724,6 +3802,9 @@ const DEFAULT_PLEDGES = [
   { id: 'seed-8', text: "Girls in STEM scholarships in every province by 2030.", color: "#fef08a", by: 'Delegate, NP' }
 ];
 const MAX_PLEDGES = 200;
+const COMMIT_WALL_COLORS = ['#bfdbfe', '#bbf7d0', '#fef08a', '#fbcfe8', '#fed7aa', '#ddd6fe'];
+/** null = not yet received from presence; [] = connected but empty → keep seed fallback. */
+let liveCommitments = null;
 
 function normalizePledge(p) {
   if (!p || typeof p.text !== 'string') return null;
@@ -3732,7 +3813,7 @@ function normalizePledge(p) {
   return {
     id: p.id ? String(p.id).slice(0, 64) : `legacy-${hashString(text)}`,
     text,
-    color: /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? p.color : '#fef08a',
+    color: /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? p.color : '#bfdbfe',
     by: p.by ? String(p.by).slice(0, 24) : undefined,
     ts: Number.isFinite(Number(p.ts)) ? Number(p.ts) : undefined,
   };
@@ -3742,6 +3823,20 @@ function hashString(s) {
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36);
+}
+
+function commitmentToPledge(c) {
+  if (!c || typeof c.text !== 'string') return null;
+  const text = c.text.trim().slice(0, 160);
+  if (!text) return null;
+  const id = c.id ? `commit-${String(c.id).slice(0, 56)}` : `commit-${hashString(text)}`;
+  const color = COMMIT_WALL_COLORS[Math.abs(hashString(id)) % COMMIT_WALL_COLORS.length];
+  return {
+    id,
+    text,
+    color,
+    ts: Number.isFinite(Number(c.ts)) ? Number(c.ts) : undefined,
+  };
 }
 
 /** Newest first; dedupes by id; caps at MAX_PLEDGES. */
@@ -3757,12 +3852,14 @@ function mergePledges(...lists) {
       out.push(p);
     }
   }
-  // Stable sort: stamped pledges newest first, unstamped keep their incoming order after them.
   out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   return out.slice(0, MAX_PLEDGES);
 }
 
 function getPledges() {
+  if (Array.isArray(liveCommitments) && liveCommitments.length > 0) {
+    return mergePledges(liveCommitments);
+  }
   try {
     const saved = localStorage.getItem('gmc_wall_pledges');
     const parsed = saved ? JSON.parse(saved) : null;
@@ -3776,8 +3873,26 @@ function savePledges(list) {
   try { localStorage.setItem('gmc_wall_pledges', JSON.stringify(mergePledges(list))); } catch (e) {}
 }
 
-/** Adds pledges (from this visitor, another visitor, or the server snapshot) and redraws everything. */
+function applyLiveCommitments(items) {
+  liveCommitments = (Array.isArray(items) ? items : [])
+    .map(commitmentToPledge)
+    .filter(Boolean);
+  liveCommitments = mergePledges(liveCommitments);
+  renderPledges();
+  updatePolicyWallTexture();
+}
+
+function upsertLiveCommitment(item) {
+  const pledge = commitmentToPledge(item);
+  if (!pledge) return;
+  liveCommitments = mergePledges([pledge], liveCommitments || []);
+  renderPledges(true);
+  updatePolicyWallTexture();
+}
+
+/** Adds pledges (legacy hall stickies / offline seeds) and redraws everything. */
 function addPledges(incoming, { highlight = false } = {}) {
+  if (Array.isArray(liveCommitments) && liveCommitments.length) return 0;
   const before = getPledges();
   const merged = mergePledges(incoming, before);
   const added = merged.length - before.length;
@@ -3789,19 +3904,25 @@ function addPledges(incoming, { highlight = false } = {}) {
 
 function renderPledges(highlightFirst = false) {
   const container = $('pledges-grid');
+  if (!container) return;
   container.innerHTML = '';
   const list = getPledges();
+  const live = Array.isArray(liveCommitments) && liveCommitments.length > 0;
   $('pledge-count').textContent = list.length;
   const wallNote = $('pledge-wall-note');
   if (wallNote) {
-    wallNote.textContent = list.length > WALL_NOTE_CAPACITY
-      ? `The ${WALL_NOTE_CAPACITY} newest pledges are pinned on the 3D wall; all ${list.length} are listed here.`
-      : `All ${list.length} pledges are pinned on the 3D wall in the foyer.`;
+    if (live) {
+      wallNote.textContent = list.length > WALL_NOTE_CAPACITY
+        ? `The ${WALL_NOTE_CAPACITY} newest approved commitments are pinned on the 3D wall; all ${list.length} are listed here.`
+        : `All ${list.length} approved commitments are pinned on the 3D wall in the foyer.`;
+    } else {
+      wallNote.textContent = 'Showing sample commitments until the live /commit/ wall has approved posts.';
+    }
   }
   list.forEach((p, idx) => {
     const card = document.createElement('div');
     card.className = 'pledge-sticky' + (highlightFirst && idx === 0 ? ' is-new' : '');
-    card.style.background = p.color || '#fef08a';
+    card.style.background = p.color || '#bfdbfe';
     const text = document.createElement('div');
     text.className = 'pledge-sticky-text';
     text.textContent = p.text;
@@ -3810,6 +3931,100 @@ function renderPledges(highlightFirst = false) {
     meta.textContent = formatPledgeStamp(p);
     card.append(text, meta);
     container.appendChild(card);
+  });
+}
+
+function openCommitmentWallModal() {
+  renderPledges();
+  openModal('pledge-modal');
+  emitAnalytics('commitment_wall_view', {});
+}
+
+// --- Event Gallery (Youth Media Hub) ---
+let gallerySlides = [];
+let galleryIndex = 0;
+let galleryLoaded = false;
+
+async function loadGallerySlides() {
+  if (galleryLoaded) return gallerySlides;
+  galleryLoaded = true;
+  try {
+    const res = await fetch('/attract/manifest.json', { cache: 'no-cache' });
+    const data = await res.json();
+    gallerySlides = Array.isArray(data?.slides) ? data.slides.filter((s) => typeof s === 'string') : [];
+  } catch (e) {
+    gallerySlides = [];
+  }
+  return gallerySlides;
+}
+
+function renderGalleryGrid() {
+  const grid = $('gallery-grid');
+  const empty = $('gallery-empty');
+  if (!grid || !empty) return;
+  grid.innerHTML = '';
+  empty.classList.toggle('hidden', gallerySlides.length > 0);
+  gallerySlides.forEach((src, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gallery-thumb';
+    btn.setAttribute('role', 'listitem');
+    btn.setAttribute('aria-label', `Open event photo ${idx + 1}`);
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Event photo ${idx + 1}`;
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => openGalleryLightbox(idx));
+    grid.appendChild(btn);
+  });
+}
+
+async function openEventGallery() {
+  await loadGallerySlides();
+  renderGalleryGrid();
+  openModal('gallery-modal');
+  emitAnalytics('gallery_open', {});
+}
+
+function openGalleryLightbox(index) {
+  if (!gallerySlides.length) return;
+  galleryIndex = ((index % gallerySlides.length) + gallerySlides.length) % gallerySlides.length;
+  const box = $('gallery-lightbox');
+  const img = $('gallery-lightbox-img');
+  const caption = $('gallery-lightbox-caption');
+  if (!box || !img) return;
+  img.src = gallerySlides[galleryIndex];
+  img.alt = `Event photo ${galleryIndex + 1}`;
+  if (caption) caption.textContent = `${galleryIndex + 1} / ${gallerySlides.length}`;
+  box.classList.remove('hidden');
+  emitAnalytics('gallery_photo_view', { index: galleryIndex });
+}
+
+function closeGalleryLightbox() {
+  const box = $('gallery-lightbox');
+  if (!box) return;
+  box.classList.add('hidden');
+  const img = $('gallery-lightbox-img');
+  if (img) img.removeAttribute('src');
+}
+
+function stepGalleryLightbox(delta) {
+  if (!gallerySlides.length) return;
+  const box = $('gallery-lightbox');
+  if (!box || box.classList.contains('hidden')) {
+    if (isModalOpen('gallery-modal')) openGalleryLightbox(galleryIndex + delta);
+    return;
+  }
+  openGalleryLightbox(galleryIndex + delta);
+}
+
+function setupGalleryControls() {
+  $('gallery-lightbox-close')?.addEventListener('click', closeGalleryLightbox);
+  $('gallery-lightbox-prev')?.addEventListener('click', () => stepGalleryLightbox(-1));
+  $('gallery-lightbox-next')?.addEventListener('click', () => stepGalleryLightbox(1));
+  $('gallery-lightbox')?.addEventListener('click', (e) => {
+    if (e.target === $('gallery-lightbox')) closeGalleryLightbox();
   });
 }
 
@@ -4009,46 +4224,8 @@ function setupHUD() {
     showToast('Stage stream updated for everyone in the hall.', { icon: '📺', type: 'success' });
   });
 
-  // Sticky Note Pledge Submission
-  let selectedColor = '#fef08a';
-  document.querySelectorAll('.color-opt').forEach(opt => {
-    opt.addEventListener('click', () => {
-      document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('active'));
-      opt.classList.add('active');
-      selectedColor = opt.getAttribute('data-color');
-    });
-  });
-
-  const pledgeInput = $('pledge-input');
-  const charCount = $('pledge-char-count');
-  pledgeInput.addEventListener('input', () => { charCount.textContent = pledgeInput.value.length; });
-  pledgeInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitPledge(); }
-  });
-
-  function submitPledge() {
-    const text = pledgeInput.value.trim().slice(0, 160);
-    if (!text) {
-      showToast('Write your pledge first.', { icon: '✍️' });
-      pledgeInput.focus();
-      return;
-    }
-    const visitor = presence ? presence.visitor : getVisitorInfo();
-    const newPledge = {
-      id: `${visitor.id}-${Date.now().toString(36)}`,
-      text,
-      color: selectedColor,
-      by: visitor.name,
-      ts: Date.now(),
-    };
-    addPledges([newPledge], { highlight: true });
-    pledgeInput.value = '';
-    charCount.textContent = '0';
-    if (presence) presence.sendPledge(newPledge);
-    showToast('Your pledge is now on the Commitment Wall!', { icon: '📌', type: 'success' });
-  }
-
-  $('submit-pledge-btn').addEventListener('click', submitPledge);
+  setupGalleryControls();
+  // Hall posts go through /commit/ so moderation stays in one place.
 
   // Minimap: click/tap a booth to track it; collapse on small screens.
   const mapCanvas = $('minimap-canvas');
@@ -4549,6 +4726,7 @@ window.__diplomaticGame = {
   WALL_NOTE_CAPACITY,
   getPledges,
   addPledges,
+  applyLiveCommitments,
   updatePolicyWallTexture,
   teleportPlayer,
   sitDownOnChair,
@@ -4556,6 +4734,8 @@ window.__diplomaticGame = {
   handleInteract,
   openBoothModal,
   openOrganizerModal,
+  openEventGallery,
+  openCommitmentWallModal,
   openTV,
   pickTV,
   checkCollision,

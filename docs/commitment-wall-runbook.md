@@ -74,6 +74,10 @@ It stays on that last picture until reset, and the wall stays closed to new comm
 
 Wall keyboard, with the token in the URL: **E** finale, **R** reset. Any time: **F** fullscreen, **M** mute.
 
+## Hall 3D pledge wall
+
+Approved commitments are also sent to visitors in `/game/` (welcome snapshot + live `commitment` messages) and drawn on the foyer Policy & Pledge Wall. Hall visitors add commitments only through `/commit/` (QR / “Add a commitment”), so moderation stays on this wall. See `docs/analytics-me.md` for M&E counters (`approvedCommitments`, wall views).
+
 ## Changing things
 
 - **The words on screen:** `captions` and `closingLines` in `src/commit/timeline.js`. The timing is in the same file.

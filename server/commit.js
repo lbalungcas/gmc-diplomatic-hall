@@ -17,7 +17,7 @@ import {
 const TICK_MS = 300;
 const FILE_DEBOUNCE_MS = 500;
 
-export function createCommitRoom({ token, filePath }) {
+export function createCommitRoom({ token, filePath, onApproved = null }) {
   const fileItems = new Map();
   let fileTimer = null;
   let usingDb = false;
@@ -71,6 +71,7 @@ export function createCommitRoom({ token, filePath }) {
     token,
     store,
     storage: () => (usingDb ? 'database' : 'file'),
+    onApproved,
     deliver(ws, msg) {
       if (ws.readyState !== WebSocket.OPEN) return;
       if (msg !== lastMsg) {
@@ -118,5 +119,6 @@ export function createCommitRoom({ token, filePath }) {
     },
     drop: (ws) => hub.drop(ws),
     stats: () => hub.stats(),
+    approvedForHall: () => hub.listApproved(),
   };
 }

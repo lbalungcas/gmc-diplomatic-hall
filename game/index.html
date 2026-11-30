@@ -231,8 +231,8 @@
         </button>
       </div>
 
-      <!-- Navigation Tabs: hidden for now (Project Media and Quiz are switched off; the pitch is on Overview). -->
-      <div class="modal-tabs hidden" role="tablist">
+      <!-- Navigation Tabs -->
+      <div class="modal-tabs" role="tablist">
         <button class="tab-btn active" data-tab="tab-overview" role="tab">Overview</button>
         <button class="tab-btn" data-tab="tab-media" role="tab">Project Media</button>
         <button class="tab-btn" data-tab="tab-quiz" role="tab">Quiz <span class="tab-dot" id="quiz-tab-dot" aria-hidden="true"></span></button>
@@ -240,9 +240,8 @@
 
       <!-- Tab Contents -->
       <div class="tab-content" id="tab-overview">
-        <!-- The team's live pitch from 17 November; plays with sound as the booth opens (main.js). -->
+        <!-- The team's pitch; plays with sound as the booth opens (main.js). -->
         <section class="pitch-hero hidden" id="modal-pitch" aria-label="Team pitch video">
-          <!-- Teams that sent their own (about 60-second) pitch video get both; it plays first (main.js showBoothPitch). -->
           <div class="pitch-switch hidden" id="modal-pitch-switch" role="group" aria-label="Choose a pitch video">
             <button type="button" class="pitch-switch-btn" data-pitch="short" aria-pressed="true">🎬 Pitch video</button>
             <button type="button" class="pitch-switch-btn" data-pitch="live" aria-pressed="false">🎤 Live at the Marketplace</button>
@@ -257,21 +256,29 @@
           </p>
         </section>
         <div class="placeholder-note hidden" id="modal-placeholder-note">
-          🛠️ This exhibitor is still setting up. Full project details, media and team contacts are coming soon.
+          🛠️ More project details are being prepared for this exhibit.
         </div>
-        <div class="overview-box">
-          <h3>Project Summary</h3>
-          <p id="modal-overview-text">Loading booth details...</p>
+        <div class="overview-box" id="modal-about-box">
+          <h3>About the innovation</h3>
+          <p id="modal-overview-text">Details coming soon.</p>
         </div>
-        <div class="stats-grid" id="modal-stats-grid"></div>
-        <div class="links-box" id="modal-links-box"></div>
-        <div class="socials-box" id="modal-socials-box"></div>
+        <div class="overview-section" id="modal-reach-section">
+          <h3 class="overview-section-title">Reach / impact</h3>
+          <div class="stats-grid" id="modal-stats-grid"></div>
+          <p class="empty-state" id="modal-stats-empty">Impact figures coming soon.</p>
+        </div>
+        <div class="overview-section" id="modal-contact-section">
+          <h3 class="overview-section-title">Contact</h3>
+          <div class="links-box" id="modal-links-box"></div>
+          <div class="socials-box" id="modal-socials-box"></div>
+          <p class="empty-state" id="modal-contact-empty">Contact details coming soon.</p>
+        </div>
         <div class="booth-comments" id="booth-comments">
-          <h3 class="booth-comments-title">Visitor notes</h3>
+          <h3 class="booth-comments-title">Visitor notes <span class="booth-comments-optional">(optional)</span></h3>
           <div class="booth-comments-list" id="booth-comments-list"></div>
           <form class="booth-comment-form" id="booth-comment-form">
             <label class="sr-only" for="booth-comment-input">Leave a short note</label>
-            <input id="booth-comment-input" type="text" maxlength="200" placeholder="Leave a short note for the team…" autocomplete="off" />
+            <input id="booth-comment-input" type="text" maxlength="200" placeholder="Leave a short note for the team (optional)…" autocomplete="off" />
             <button type="submit" class="secondary-btn btn-xs" id="booth-comment-submit">Post</button>
           </form>
           <p class="booth-comment-hint" id="booth-comment-hint"></p>
@@ -291,7 +298,12 @@
           <div class="media-screen" id="modal-media-screen">
             <img id="modal-screen-img" src="" alt="Booth display terminal" loading="lazy" />
           </div>
-          <p class="media-caption"><span id="modal-media-label">Presentation terminal</span> at Booth #<span id="modal-media-id">01</span></p>
+          <p class="media-caption"><span id="modal-media-label">Team poster</span> at Booth #<span id="modal-media-id">01</span></p>
+          <div class="action-photos" id="modal-action-photos">
+            <h3 class="overview-section-title">Action photos</h3>
+            <div class="action-photos-grid" id="modal-action-photos-grid"></div>
+            <p class="empty-state" id="modal-action-photos-empty">Action photos coming soon.</p>
+          </div>
         </div>
       </div>
 
@@ -303,6 +315,7 @@
           </div>
           <div id="quiz-questions-list"></div>
           <div id="quiz-result" class="quiz-result hidden"></div>
+          <p class="empty-state hidden" id="modal-quiz-empty">Booth quiz coming soon.</p>
         </div>
       </div>
 
@@ -399,6 +412,35 @@
     </div>
   </div>
 
+  <!-- Event Gallery (Youth Media Hub) -->
+  <div id="gallery-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+    <div class="modal-card wide-card gallery-card">
+      <button class="modal-close-btn" data-close="gallery-modal" title="Close (Esc)" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <div class="modal-booth-badge info-badge">📸</div>
+        <div class="modal-header-info">
+          <h2 id="gallery-title">YIM Event Gallery</h2>
+          <span class="category-pill">Youth Media Hub · Photo Wall</span>
+        </div>
+      </div>
+      <p class="gallery-intro">Photos from the Youth Innovations Marketplace. Tap a photo to enlarge.</p>
+      <div class="gallery-grid" id="gallery-grid" role="list"></div>
+      <p class="empty-state hidden" id="gallery-empty">Event photos will appear here soon.</p>
+      <div class="modal-footer">
+        <span class="esc-hint desktop-only">Press <strong>Esc</strong> to return</span>
+        <button class="secondary-btn" data-close="gallery-modal">Back to Walk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Close photo">✕</button>
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" id="gallery-lightbox-prev" aria-label="Previous photo">‹</button>
+    <img id="gallery-lightbox-img" src="" alt="Event photo" />
+    <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" id="gallery-lightbox-next" aria-label="Next photo">›</button>
+    <p class="gallery-lightbox-caption" id="gallery-lightbox-caption"></p>
+  </div>
+
   <!-- Commitment Wall Modal -->
   <div id="pledge-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -407,31 +449,18 @@
         <div class="modal-booth-badge pledge-badge">✍️</div>
         <div class="modal-header-info">
           <h2>Youth Commitment &amp; Pledge Wall</h2>
-          <span class="category-pill">Interactive Delegate Wall</span>
+          <span class="category-pill">Live from the hall QR wall</span>
         </div>
       </div>
 
-      <div class="pledge-form">
-        <label for="pledge-input">Write your commitment or message of support:</label>
-        <textarea id="pledge-input" rows="3" maxlength="160" placeholder="e.g., I commit to mentoring 5 young coders in my community this year!"></textarea>
-        <div class="pledge-meta">
-          <span class="char-count"><span id="pledge-char-count">0</span>/160</span>
-        </div>
-
-        <div class="color-picker-row">
-          <div class="color-options" role="radiogroup" aria-label="Sticky note color">
-            <button class="color-opt active" data-color="#fef08a" style="background:#fef08a" aria-label="Yellow"></button>
-            <button class="color-opt" data-color="#bbf7d0" style="background:#bbf7d0" aria-label="Green"></button>
-            <button class="color-opt" data-color="#fbcfe8" style="background:#fbcfe8" aria-label="Pink"></button>
-            <button class="color-opt" data-color="#bfdbfe" style="background:#bfdbfe" aria-label="Blue"></button>
-            <button class="color-opt" data-color="#fed7aa" style="background:#fed7aa" aria-label="Orange"></button>
-          </div>
-          <button id="submit-pledge-btn" class="primary-btn btn-sm">Post to Wall</button>
-        </div>
+      <div class="pledge-cta">
+        <p>Approved commitments from the phone wall appear here for everyone in the hall.</p>
+        <a class="primary-btn btn-sm" id="pledge-commit-link" href="/commit/" target="_blank" rel="noopener noreferrer">Add a commitment</a>
+        <p class="pledge-cta-note">Scan the foyer QR or open <strong>/commit/</strong> on your phone. Posts are moderated before they go live.</p>
       </div>
 
       <div class="pledges-board-section">
-        <h3>Live Wall Pledges <span class="count-chip" id="pledge-count">0</span></h3>
+        <h3>Live commitments <span class="count-chip" id="pledge-count">0</span></h3>
         <p class="pledge-wall-note" id="pledge-wall-note"></p>
         <div class="pledges-grid" id="pledges-grid"></div>
       </div>

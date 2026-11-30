@@ -35,6 +35,8 @@ export function createPresence({
   onCount,
   onScreen,
   onPledge,
+  onCommitment,
+  onCommitments,
   onHeart,
   onEngagement,
   onCommentRejected,
@@ -398,6 +400,10 @@ export function createPresence({
             onScreen?.(msg.screen || msg);
           } else if (msg.type === 'pledge') {
             onPledge?.(msg.pledge);
+          } else if (msg.type === 'commitment') {
+            onCommitment?.(msg.commitment || msg.item || msg);
+          } else if (msg.type === 'commitments') {
+            if (Array.isArray(msg.items)) onCommitments?.(msg.items);
           } else if (msg.type === 'heart') {
             onHeart?.(msg.heart || msg);
           } else if (msg.type === 'booth_engagement') {

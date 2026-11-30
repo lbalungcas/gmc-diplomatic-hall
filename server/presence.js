@@ -54,9 +54,14 @@ const visitors = new Map();
 const sailRoom = createSailRoom({ token: process.env.SAIL_TOKEN || ANALYTICS_TOKEN });
 
 // The live commitment wall (/commit/), under the same host token.
+// Approved items are also mirrored onto the 3D hall pledge wall (broadcast wired below).
+let broadcastApprovedCommitment = () => {};
 const commitRoom = createCommitRoom({
   token: process.env.SAIL_TOKEN || ANALYTICS_TOKEN,
   filePath: process.env.COMMITMENTS_PATH || join(dirname(ENGAGEMENT_PATH), 'commitments.json'),
+  onApproved(item) {
+    broadcastApprovedCommitment(item);
+  },
 });
 
 // --- Commitment Wall pledges ---
@@ -160,6 +165,9 @@ const analyticsState = {
   pageViews: 0,
   peakConcurrent: 0,
   passportCompletions: 0,
+  galleryOpens: 0,
+  galleryPhotoViews: 0,
+  commitmentWallViews: 0,
 };
 
 function loadAnalytics() {
@@ -176,6 +184,9 @@ function loadAnalytics() {
     analyticsState.pageViews = Number(raw.pageViews) || 0;
     analyticsState.peakConcurrent = Number(raw.peakConcurrent) || 0;
     analyticsState.passportCompletions = Number(raw.passportCompletions) || 0;
+    analyticsState.galleryOpens = Number(raw.galleryOpens) || 0;
+    analyticsState.galleryPhotoViews = Number(raw.galleryPhotoViews) || 0;
+    analyticsState.commitmentWallViews = Number(raw.commitmentWallViews) || 0;
     console.log('[presence] loaded analytics counters');
   } catch (err) {
     if (err.code !== 'ENOENT') console.warn('[presence] could not read analytics:', err.message);
@@ -193,6 +204,9 @@ function writeAnalytics() {
     pageViews: analyticsState.pageViews,
     peakConcurrent: analyticsState.peakConcurrent,
     passportCompletions: analyticsState.passportCompletions,
+    galleryOpens: analyticsState.galleryOpens,
+    galleryPhotoViews: analyticsState.galleryPhotoViews,
+    commitmentWallViews: analyticsState.commitmentWallViews,
   };
   if (isSupabaseEnabled()) {
     saveAnalyticsToSupabase({
@@ -347,6 +361,13 @@ async function analyticsSnapshot() {
     trend = [];
   }
 
+  let approvedCommitments = 0;
+  try {
+    approvedCommitments = Number(commitRoom.stats()?.live) || 0;
+  } catch {
+    approvedCommitments = 0;
+  }
+
   return {
     generatedAt: Date.now(),
     onlineNow: visitors.size,
@@ -361,6 +382,10 @@ async function analyticsSnapshot() {
     passportCompletions: analyticsState.passportCompletions,
     totalHearts,
     totalComments,
+    approvedCommitments,
+    galleryOpens: analyticsState.galleryOpens,
+    galleryPhotoViews: analyticsState.galleryPhotoViews,
+    commitmentWallViews: analyticsState.commitmentWallViews,
     booths,
     recentComments: recentComments.slice(0, 50),
     trend: Array.isArray(trend) ? trend : [],
@@ -479,6 +504,11 @@ function broadcast(msg, excludeWs = null) {
   }
 }
 
+broadcastApprovedCommitment = (item) => {
+  if (!item || !item.text) return;
+  broadcast({ type: 'commitment', commitment: item });
+};
+
 // A phone that locks, or walks out of the Wi-Fi, often never closes its connection. Left alone it
 // would count as a boat online for the rest of the day. Every connection is pinged; one that has
 // been silent for a whole interval (no pong, no message) is closed, and comes back by reconnecting.
@@ -519,6 +549,7 @@ wss.on('connection', (ws) => {
     quizComplete: 0,
     passportComplete: 0,
     pageView: 0,
+    surfaceView: 0,
   };
 
   ws._alive = true;
@@ -584,6 +615,7 @@ wss.on('connection', (ws) => {
           screen: screenState,
           count: visitors.size,
           pledges,
+          commitments: commitRoom.approvedForHall(),
           engagement: engagementSnapshot(visitorId),
         }));
 
@@ -759,6 +791,21 @@ wss.on('connection', (ws) => {
         noteVisitor(actor);
         bumpCounter(analyticsState.linkClicks, boothId);
         recordAnalyticsEvent({ type: 'link_click', boothId, visitorId: actor, linkType: msg.linkType, url: msg.url });
+        scheduleFlush();
+      } else if (msg.type === 'gallery_open' || msg.type === 'gallery_photo_view' || msg.type === 'commitment_wall_view') {
+        const actor = visitorId || String(msg.clientId || '').slice(0, 64);
+        if (!actor) return;
+        if (now - limits.surfaceView < ANALYTICS_MIN_INTERVAL_MS) return;
+        limits.surfaceView = now;
+        noteVisitor(actor);
+        if (msg.type === 'gallery_open') analyticsState.galleryOpens += 1;
+        else if (msg.type === 'gallery_photo_view') analyticsState.galleryPhotoViews += 1;
+        else analyticsState.commitmentWallViews += 1;
+        recordAnalyticsEvent({
+          type: msg.type,
+          visitorId: actor,
+          index: Number.isFinite(Number(msg.index)) ? Number(msg.index) : undefined,
+        });
         scheduleFlush();
       } else if (msg.type === 'ping') {
         const v = visitorId ? visitors.get(visitorId) : null;

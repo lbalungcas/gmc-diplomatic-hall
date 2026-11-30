@@ -26,7 +26,7 @@ const clean = (v, max) => String(v ?? '').slice(0, max);
  * @param {function} [opts.now]    clock, injectable for tests
  * @param {boolean}  [opts.approveFirst]  every commitment waits for a moderator
  */
-export function createWallHub({ token = '', deliver, store = null, now = Date.now, approveFirst = true, storage = () => 'memory' }) {
+export function createWallHub({ token = '', deliver, store = null, now = Date.now, approveFirst = true, storage = () => 'memory', onApproved = null }) {
   const clients = new Map();     // client -> { view, visitor, lastPostAt }
   const items = new Map();       // id -> { id, visitor, text, status, note, ts }
   let finaleAt = 0;
@@ -82,9 +82,11 @@ export function createWallHub({ token = '', deliver, store = null, now = Date.no
   }
 
   function goLive(item) {
-    const addMsg = { type: 'commit_add', item: forWall(item) };
+    const wallItem = forWall(item);
+    const addMsg = { type: 'commit_add', item: wallItem };
     toViews((c) => (c.view === 'wall' ? addMsg : null));
     notifyOwner(item);
+    try { onApproved?.(wallItem); } catch { /* hall bridge must never break the wall */ }
   }
 
   function post(client, msg) {
@@ -213,5 +215,7 @@ export function createWallHub({ token = '', deliver, store = null, now = Date.no
     },
 
     stats: () => ({ ...counts(), finaleAt, moderated, storage: storage(), clients: clients.size }),
+    /** Approved commitments for the 3D hall pledge wall (no visitor identity). */
+    listApproved: () => approved().map(forWall),
   };
 }

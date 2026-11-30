@@ -67,6 +67,9 @@ const els = {
   pageViews: document.getElementById('pageViews'),
   uniques: document.getElementById('uniques'),
   opens: document.getElementById('opens'),
+  commitments: document.getElementById('commitments'),
+  galleryOpens: document.getElementById('galleryOpens'),
+  commitmentWallViews: document.getElementById('commitmentWallViews'),
   tokenInput: document.getElementById('tokenInput'),
   exportPdf: document.getElementById('exportPdf'),
   exportJson: document.getElementById('exportJson'),
@@ -183,6 +186,9 @@ function render(data) {
   if (els.pageViews) els.pageViews.textContent = fmt(data.pageViews);
   els.uniques.textContent = fmt(data.uniqueVisitors);
   els.opens.textContent = fmt(data.totalOpens);
+  if (els.commitments) els.commitments.textContent = fmt(data.approvedCommitments);
+  if (els.galleryOpens) els.galleryOpens.textContent = fmt(data.galleryOpens);
+  if (els.commitmentWallViews) els.commitmentWallViews.textContent = fmt(data.commitmentWallViews);
 
   renderTrendPills();
   renderTrend(data);
