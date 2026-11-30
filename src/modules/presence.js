@@ -37,6 +37,7 @@ export function createPresence({
   onPledge,
   onCommitment,
   onCommitments,
+  onCommitmentRemoved,
   onHeart,
   onEngagement,
   onCommentRejected,
@@ -388,6 +389,10 @@ export function createPresence({
             };
             onWelcome?.(normalized);
             if (normalized.count != null) onCount?.(normalized.count);
+            // Same approved list as /commit/?view=wall — no host token needed for wall view.
+            try {
+              ws.send(JSON.stringify({ type: 'commit_join', view: 'wall', id: visitor.id }));
+            } catch (e) {}
           } else if (msg.type === 'joined') {
             onJoined?.(msg.visitor || msg);
           } else if (msg.type === 'moved') {
@@ -404,6 +409,13 @@ export function createPresence({
             onCommitment?.(msg.commitment || msg.item || msg);
           } else if (msg.type === 'commitments') {
             if (Array.isArray(msg.items)) onCommitments?.(msg.items);
+          } else if (msg.type === 'commit_welcome') {
+            // Live /commit/ wall snapshot (approved items only for view=wall).
+            if (Array.isArray(msg.items)) onCommitments?.(msg.items);
+          } else if (msg.type === 'commit_add') {
+            onCommitment?.(msg.item || msg.commitment || msg);
+          } else if (msg.type === 'commit_remove') {
+            onCommitmentRemoved?.(msg.id);
           } else if (msg.type === 'heart') {
             onHeart?.(msg.heart || msg);
           } else if (msg.type === 'booth_engagement') {

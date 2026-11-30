@@ -2103,6 +2103,9 @@ function connectPresenceServer() {
     onCommitments: (items) => {
       applyLiveCommitments(items);
     },
+    onCommitmentRemoved: (id) => {
+      removeLiveCommitment(id);
+    },
     onHeart: (heart) => {
       // Legacy delta broadcasts — prefer booth_engagement when available.
       if (!heart || !BOOTH_POSITIONS[heart.boothId]) return;
@@ -3887,6 +3890,17 @@ function upsertLiveCommitment(item) {
   if (!pledge) return;
   liveCommitments = mergePledges([pledge], liveCommitments || []);
   renderPledges(true);
+  updatePolicyWallTexture();
+}
+
+function removeLiveCommitment(id) {
+  if (!Array.isArray(liveCommitments) || !id) return;
+  const key = String(id);
+  const prefixed = key.startsWith('commit-') ? key : `commit-${key}`;
+  const next = liveCommitments.filter((p) => p.id !== prefixed && p.id !== key);
+  if (next.length === liveCommitments.length) return;
+  liveCommitments = next;
+  renderPledges();
   updatePolicyWallTexture();
 }
 
