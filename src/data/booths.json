@@ -407,51 +407,32 @@
   },
   {
     "id": 8,
-    "name": "Mica to Microphones / Child-led Advocacy: From Voices to Action",
-    "category": "Sexual Exploitation of Children, Child Marriage, Child Trafficking",
+    "name": "GOOD for a Sustainable Future",
+    "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Child-led Advocacy: From Voices to Action by Terre des Hommes Netherlands. Theme: Sexual Exploitation of Children, Child Marriage, Child Trafficking. Full exhibit details are still being prepared.",
+    "overview": "Submit the project identity and a list of supporting organisations, their respective roles, and their logo. Prepare 80-150 words that summarise the project, the problem identification, the solution proposed, the target group, key outcomes, and project timeline.\n\nThe GOOD (Getting Out of the Devadasi System and Prevention of Further Dedication) for Sustainable Future Project, implemented by Children of India Foundation (CIF), addresses educational exclusion, social discrimination, and vulnerabilities faced by children and adolescents from Devadasi-affected families in Karnataka. The project identified barriers such as financial constraints, school dropout, limited access to educational opportunities, and stigma associated with their family backgrounds. It proposes an integrated approach combining educational scholarships, learning materials, academic support, life skills, career guidance, leadership development, and community engagement. The project targets children and adolescents from Devadasi-affected families, particularly first-generation learners and adolescent girls, while engaging families, educators, and communities. Key outcomes include improved access to education, school retention, academic achievement, re-enrolment of out-of-school children, and strengthened adolescent leadership and advocacy. The project timeline is till March 2028.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "6963",
+        "label": "Children & youth"
+      }
+    ],
     "links": [],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "contact": {
+      "email": "jenifar@childrenofindia.in"
     },
-    "organization": "Terre des Hommes Netherlands",
-    "theme": "Sexual Exploitation of Children, Child Marriage, Child Trafficking"
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Youth for Change",
+    "theme": "OCSEA",
+    "reachText": "Children and young people reached: 6,963 children and young people aged 12–24 years from Devadasi-affected families were reached through educational support, leadership development, life skills, career guidance, and youth-led advocacy initiatives.\n\nAdults, parents, teachers, and community members reached: 26,067 adults, parents, teachers, and community members were reached through community engagement, awareness programmes, educational support, and initiatives addressing discrimination and barriers faced by children and young people from Devadasi-affected families.\n\nPartners, schools, and organisations engaged: 101 partners, schools, and organisations were engaged to strengthen collaboration, improve access to education, and promote inclusive and sustainable solutions.\n\nOnline reach and engagement: More than 10,000 people were reached through digital communication, awareness initiatives, and sharing information about young people’s experiences, achievements, and advocacy efforts."
   },
   {
     "id": 9,
@@ -545,51 +526,61 @@
   },
   {
     "id": 11,
-    "name": "Strengthening Local Accountability through Youth Engagement",
-    "category": "Child Marriage, Gender-Based Violence, SRHR",
+    "name": "ChildVoice",
+    "category": "OCSEA",
     "logo": "",
     "images": [],
-    "overview": "Strengthening Local Accountability through Youth Engagement by Plan International. Theme: Child Marriage, Gender-Based Violence, SRSH. Full exhibit details are still being prepared.",
+    "overview": "ChildVoice is a youth-led, school-based initiative in Bangladesh that addresses child protection, online safety, and information literacy. Through outreach in Feni, the project identified that many children face misinformation, manipulated images, online harassment, and bullying, while lacking safe and accessible ways to seek help. To address these challenges, ChildVoice will establish child-friendly Safety Corners in schools, combining practical fact-checking and online-safety sessions with a secure concern box, a school-approved QR-based reporting channel, and support from a designated adult focal person. The project primarily targets school-aged children while engaging teachers, parents, and community members. Initial outreach has engaged approximately 4–5 schools in Feni. Over 4–6 months, the initiative aims to strengthen its model in Feni and expand structured implementation to six schools across Feni, Chattogram, and Rangamati.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
+    "stats": [
+      {
+        "value": "5",
+        "label": "Schools"
+      }
+    ],
     "links": [],
     "socials": {},
-    "contact": {},
-    "placeholder": true,
+    "contact": {
+      "email": "vdffeni@gmail.com"
+    },
+    "placeholder": false,
     "quiz": {
-      "title": "Quick quiz",
+      "title": "ChildVoice quiz",
       "passScore": 2,
+      "custom": true,
       "questions": [
         {
-          "prompt": "What is this marketplace showcasing?",
+          "prompt": "What should a child do if they experience online bullying or harassment?",
           "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
+            "Keep it a secret and do nothing",
+            "Seek help from a trusted adult and report the incident safely",
+            "Share personal information with the bully"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "prompt": "What is misinformation?",
+          "choices": [
+            "False or inaccurate information that is shared as if it were true",
+            "Information that is always verified by experts",
+            "Information shared only in school textbooks"
           ],
           "correctIndex": 0
         },
         {
-          "prompt": "How many booths are on the floor?",
+          "prompt": "What should you do before sharing a suspicious news post or image online?",
           "choices": [
-            "8",
-            "20",
-            "24"
+            "Share it immediately with friends",
+            "Believe it because many people have shared it",
+            "Check the source and verify the information before sharing"
           ],
           "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
         }
       ]
     },
-    "organization": "Plan International",
-    "theme": "Child Marriage, Gender-Based Violence, SRHR"
+    "organization": "Child Voice (Volunteer Development Forum)",
+    "theme": "OCSEA",
+    "reachText": "1. Children and young people: School outreach and awareness activities have already taken place in Feni. Exact participant numbers are to be verified.\n2. Adults, teachers, and community members: Teachers and school stakeholders have been engaged through school outreach and discussions. Exact numbers are to be verified.\n3. Partners, schools, and organisations: Volunteer Development Forum (VDF) and approximately 4–5 schools in Feni have been engaged through initial outreach. The future target is to implement the structured model in 6 schools across Feni, Chattogram, and Rangamati.\n4. Online reach or engagement: No verified project-specific online reach data is currently available."
   },
   {
     "id": 12,
@@ -1076,50 +1067,38 @@
   },
   {
     "id": 24,
-    "name": "Restless Development",
-    "category": "OCSEA",
+    "name": "Global Youth-Led Movement on EVAC",
+    "category": "Youth-led solutions on EVAC",
     "logo": "",
     "images": [],
-    "overview": "Restless Development. Theme: OCSEA. Full exhibit details are still being prepared.",
+    "overview": "Across Kenya, Uganda, Peru, the Philippines, India and Malawi, we are working with young people to explore lived experiences of child sexual violence and to develop youth-led solutions to prevent it. Through safe, community-based approaches, young people have been gathering stories and evidence to better understand the realities and risks faced. Building on these insights, we are supporting youth-led learning, innovation and hackathons to co-create locally relevant prevention solutions, demonstrating the power of youth leadership in driving change and scaling promising approaches.",
     "introVideo": "https://www.youtube.com/watch?v=-EE0W5Lg738",
-    "stats": [],
-    "links": [],
-    "socials": {},
-    "contact": {},
-    "placeholder": true,
-    "quiz": {
-      "title": "Quick quiz",
-      "passScore": 2,
-      "questions": [
-        {
-          "prompt": "What is this marketplace showcasing?",
-          "choices": [
-            "Youth-led satellite innovations",
-            "Only government projects"
-          ],
-          "correctIndex": 0
-        },
-        {
-          "prompt": "How many booths are on the floor?",
-          "choices": [
-            "8",
-            "20",
-            "24"
-          ],
-          "correctIndex": 2
-        },
-        {
-          "prompt": "Where can you leave a heart?",
-          "choices": [
-            "On a numbered booth",
-            "Only at reception",
-            "Nowhere"
-          ],
-          "correctIndex": 0
-        }
-      ]
+    "stats": [
+      {
+        "value": "300",
+        "label": "Children & youth"
+      }
+    ],
+    "links": [
+      {
+        "label": "restlessdevelopment.org",
+        "url": "https://restlessdevelopment.org/youth-power-in-action/"
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/restless-development/posts/?feedView=all"
     },
-    "organization": "Restless Development",
-    "theme": "OCSEA"
+    "contact": {
+      "email": "freya@restlessdevelopment.org"
+    },
+    "placeholder": false,
+    "quiz": {
+      "title": "Booth Challenge",
+      "passScore": 2,
+      "questions": []
+    },
+    "organization": "Global Youth-Led Movement on Ending Violence Against Children",
+    "theme": "Youth-led solutions on EVAC",
+    "reachText": "More than 300 young people across 6 countries developing solutions."
   }
 ]
