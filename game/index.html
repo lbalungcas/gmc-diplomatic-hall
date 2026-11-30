@@ -219,10 +219,12 @@
 
       <div class="modal-header">
         <div class="modal-booth-badge" id="modal-booth-id">01</div>
+        <div class="modal-booth-logo hidden" id="modal-booth-logo"><img alt="" decoding="async" /></div>
         <div class="modal-header-info">
           <h2 id="modal-booth-title">Youth Clean Energy Hub</h2>
           <div class="header-pills">
             <span class="category-pill" id="modal-booth-category">Innovation</span>
+            <span class="category-pill country-pill hidden" id="modal-booth-country"></span>
             <span class="category-pill gold-pill hidden" id="modal-quiz-pill">🏅 Quiz passed</span>
           </div>
         </div>
@@ -262,6 +264,12 @@
           <h3>About the innovation</h3>
           <p id="modal-overview-text">Details coming soon.</p>
         </div>
+        <!-- First few gallery photos; the full set is on the Project Media tab. -->
+        <section class="overview-section photo-peek hidden" id="modal-photo-peek" aria-label="Project photos">
+          <h3 class="overview-section-title">Project gallery</h3>
+          <div class="photo-peek-strip" id="modal-photo-peek-strip"></div>
+          <button type="button" class="secondary-btn btn-xs photo-peek-more" id="modal-photo-peek-more">See all photos &amp; posters →</button>
+        </section>
         <div class="overview-section" id="modal-reach-section">
           <h3 class="overview-section-title">Reach / impact</h3>
           <div class="stats-grid" id="modal-stats-grid"></div>
@@ -274,6 +282,10 @@
           <div class="socials-box" id="modal-socials-box"></div>
           <p class="empty-state" id="modal-contact-empty">Contact details coming soon.</p>
         </div>
+        <section class="overview-section hidden" id="modal-partners-section">
+          <h3 class="overview-section-title">Supported by</h3>
+          <ul class="partner-strip" id="modal-partners"></ul>
+        </section>
         <div class="booth-comments" id="booth-comments">
           <h3 class="booth-comments-title">Visitor notes <span class="booth-comments-optional">(optional)</span></h3>
           <div class="booth-comments-list" id="booth-comments-list"></div>
@@ -288,22 +300,20 @@
 
       <div class="tab-content hidden" id="tab-media">
         <div class="media-container">
-          <div class="media-video-wrapper tv-wrapper" id="modal-tv-wrapper">
-            <span class="tv-badge">📺 BOOTH TV</span>
-            <video id="modal-tv-video" controls playsinline preload="metadata" aria-label="Booth TV video"></video>
-          </div>
-          <p class="media-caption">Booth TV loop — sound plays only here in the pop-up. Click the TV in the hall to open it playing.</p>
-          <div class="media-video-wrapper hidden" id="modal-video-wrapper">
-            <div id="modal-video-mount"></div>
-          </div>
+          <!-- The team's screen posters, then the booth easel poster. Tap to enlarge. -->
           <div class="media-screen" id="modal-media-screen">
-            <img id="modal-screen-img" src="" alt="Booth display terminal" loading="lazy" />
+            <button type="button" class="media-screen-open" id="modal-screen-open" aria-label="Enlarge poster">
+              <img id="modal-screen-img" src="" alt="Booth display terminal" decoding="async" />
+            </button>
+            <button type="button" class="poster-nav poster-prev hidden" id="modal-poster-prev" aria-label="Previous poster">‹</button>
+            <button type="button" class="poster-nav poster-next hidden" id="modal-poster-next" aria-label="Next poster">›</button>
           </div>
           <p class="media-caption"><span id="modal-media-label">Team poster</span> at Booth #<span id="modal-media-id">01</span></p>
+          <div class="poster-strip hidden" id="modal-poster-strip" role="tablist" aria-label="Posters"></div>
           <div class="action-photos" id="modal-action-photos">
-            <h3 class="overview-section-title">Action photos</h3>
+            <h3 class="overview-section-title">Project gallery <span class="photo-count" id="modal-photo-count"></span></h3>
             <div class="action-photos-grid" id="modal-action-photos-grid"></div>
-            <p class="empty-state" id="modal-action-photos-empty">Action photos coming soon.</p>
+            <p class="empty-state" id="modal-action-photos-empty">Project photos coming soon.</p>
           </div>
         </div>
       </div>
@@ -434,6 +444,7 @@
     </div>
   </div>
 
+  <!-- Shared photo/poster viewer: event gallery, booth photos and booth posters (main.js openLightbox). -->
   <div id="gallery-lightbox" class="gallery-lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button type="button" class="gallery-lightbox-close" id="gallery-lightbox-close" aria-label="Close photo">✕</button>
     <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" id="gallery-lightbox-prev" aria-label="Previous photo">‹</button>

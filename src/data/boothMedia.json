@@ -1,0 +1,2319 @@
+{
+  "1": {
+    "logo": {
+      "src": "/booths/media/01/logo.webp",
+      "w": 316,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/01/partner-1.webp",
+        "w": 176,
+        "h": 120,
+        "name": "Voice of Children"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/01/poster-1.webp",
+        "sm": "/booths/media/01/poster-1-sm.webp",
+        "w": 1600,
+        "h": 1131
+      },
+      {
+        "lg": "/booths/media/01/poster-2.webp",
+        "sm": "/booths/media/01/poster-2-sm.webp",
+        "w": 1600,
+        "h": 1131
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/01/photo-01.webp",
+        "sm": "/booths/media/01/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-02.webp",
+        "sm": "/booths/media/01/photo-02-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/01/photo-03.webp",
+        "sm": "/booths/media/01/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/01/photo-04.webp",
+        "sm": "/booths/media/01/photo-04-sm.webp",
+        "w": 1280,
+        "h": 855
+      },
+      {
+        "lg": "/booths/media/01/photo-05.webp",
+        "sm": "/booths/media/01/photo-05-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/01/photo-06.webp",
+        "sm": "/booths/media/01/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-07.webp",
+        "sm": "/booths/media/01/photo-07-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/01/photo-08.webp",
+        "sm": "/booths/media/01/photo-08-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-09.webp",
+        "sm": "/booths/media/01/photo-09-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-10.webp",
+        "sm": "/booths/media/01/photo-10-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-11.webp",
+        "sm": "/booths/media/01/photo-11-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-12.webp",
+        "sm": "/booths/media/01/photo-12-sm.webp",
+        "w": 1280,
+        "h": 854
+      },
+      {
+        "lg": "/booths/media/01/photo-13.webp",
+        "sm": "/booths/media/01/photo-13-sm.webp",
+        "w": 720,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/01/photo-14.webp",
+        "sm": "/booths/media/01/photo-14-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/01/photo-15.webp",
+        "sm": "/booths/media/01/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "2": {
+    "logo": {
+      "src": "/booths/media/02/logo.webp",
+      "w": 320,
+      "h": 160
+    },
+    "partners": [
+      {
+        "src": "/booths/media/02/partner-1.webp",
+        "w": 240,
+        "h": 101,
+        "name": "Plan International"
+      },
+      {
+        "src": "/booths/media/02/partner-2.webp",
+        "w": 201,
+        "h": 120,
+        "name": "UNICEF Laos"
+      },
+      {
+        "src": "/booths/media/02/partner-3.webp",
+        "w": 240,
+        "h": 78,
+        "name": "Child Rights Coalition Asia"
+      },
+      {
+        "src": "/booths/media/02/partner-4.webp",
+        "w": 240,
+        "h": 72,
+        "chip": "dark",
+        "name": "EduRise"
+      },
+      {
+        "src": "/booths/media/02/partner-5.webp",
+        "w": 128,
+        "h": 120,
+        "name": "Lao Youth Union"
+      },
+      {
+        "src": "/booths/media/02/partner-6.webp",
+        "w": 240,
+        "h": 75,
+        "name": "Violence Ends With Us"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/02/poster-1.webp",
+        "sm": "/booths/media/02/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/02/poster-2.webp",
+        "sm": "/booths/media/02/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/02/poster-3.webp",
+        "sm": "/booths/media/02/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/02/photo-01.webp",
+        "sm": "/booths/media/02/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-02.webp",
+        "sm": "/booths/media/02/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/02/photo-03.webp",
+        "sm": "/booths/media/02/photo-03-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-04.webp",
+        "sm": "/booths/media/02/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-05.webp",
+        "sm": "/booths/media/02/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-06.webp",
+        "sm": "/booths/media/02/photo-06-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-07.webp",
+        "sm": "/booths/media/02/photo-07-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/02/photo-08.webp",
+        "sm": "/booths/media/02/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-09.webp",
+        "sm": "/booths/media/02/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-10.webp",
+        "sm": "/booths/media/02/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-11.webp",
+        "sm": "/booths/media/02/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-12.webp",
+        "sm": "/booths/media/02/photo-12-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/02/photo-13.webp",
+        "sm": "/booths/media/02/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-14.webp",
+        "sm": "/booths/media/02/photo-14-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/02/photo-15.webp",
+        "sm": "/booths/media/02/photo-15-sm.webp",
+        "w": 1280,
+        "h": 853
+      }
+    ]
+  },
+  "3": {
+    "logo": {
+      "src": "/booths/media/03/logo.webp",
+      "w": 254,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/03/partner-1.webp",
+        "w": 240,
+        "h": 75,
+        "name": "Educo"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/03/poster-1.webp",
+        "sm": "/booths/media/03/poster-1-sm.webp",
+        "w": 1277,
+        "h": 721
+      },
+      {
+        "lg": "/booths/media/03/poster-2.webp",
+        "sm": "/booths/media/03/poster-2-sm.webp",
+        "w": 1281,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/03/poster-3.webp",
+        "sm": "/booths/media/03/poster-3-sm.webp",
+        "w": 1446,
+        "h": 813
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/03/photo-01.webp",
+        "sm": "/booths/media/03/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/03/photo-02.webp",
+        "sm": "/booths/media/03/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/03/photo-03.webp",
+        "sm": "/booths/media/03/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-04.webp",
+        "sm": "/booths/media/03/photo-04-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-05.webp",
+        "sm": "/booths/media/03/photo-05-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-06.webp",
+        "sm": "/booths/media/03/photo-06-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-07.webp",
+        "sm": "/booths/media/03/photo-07-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-08.webp",
+        "sm": "/booths/media/03/photo-08-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/03/photo-09.webp",
+        "sm": "/booths/media/03/photo-09-sm.webp",
+        "w": 1280,
+        "h": 855
+      },
+      {
+        "lg": "/booths/media/03/photo-10.webp",
+        "sm": "/booths/media/03/photo-10-sm.webp",
+        "w": 1280,
+        "h": 848
+      },
+      {
+        "lg": "/booths/media/03/photo-11.webp",
+        "sm": "/booths/media/03/photo-11-sm.webp",
+        "w": 1280,
+        "h": 848
+      },
+      {
+        "lg": "/booths/media/03/photo-12.webp",
+        "sm": "/booths/media/03/photo-12-sm.webp",
+        "w": 1280,
+        "h": 848
+      },
+      {
+        "lg": "/booths/media/03/photo-13.webp",
+        "sm": "/booths/media/03/photo-13-sm.webp",
+        "w": 1280,
+        "h": 848
+      },
+      {
+        "lg": "/booths/media/03/photo-14.webp",
+        "sm": "/booths/media/03/photo-14-sm.webp",
+        "w": 1280,
+        "h": 848
+      },
+      {
+        "lg": "/booths/media/03/photo-15.webp",
+        "sm": "/booths/media/03/photo-15-sm.webp",
+        "w": 1280,
+        "h": 848
+      }
+    ]
+  },
+  "4": {
+    "logo": {
+      "src": "/booths/media/04/logo.webp",
+      "w": 272,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/04/partner-1.webp",
+        "w": 69,
+        "h": 120,
+        "name": "Violence Ends With Us"
+      },
+      {
+        "src": "/booths/media/04/partner-2.webp",
+        "w": 139,
+        "h": 120,
+        "name": "Kindernothilfe Philippines"
+      },
+      {
+        "src": "/booths/media/04/partner-3.webp",
+        "w": 140,
+        "h": 120,
+        "name": "PKPA Indonesia"
+      },
+      {
+        "src": "/booths/media/04/partner-4.webp",
+        "w": 67,
+        "h": 120,
+        "name": "Sunway Performing Arts Club"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/04/poster-1.webp",
+        "sm": "/booths/media/04/poster-1-sm.webp",
+        "w": 720,
+        "h": 405
+      },
+      {
+        "lg": "/booths/media/04/poster-2.webp",
+        "sm": "/booths/media/04/poster-2-sm.webp",
+        "w": 720,
+        "h": 405
+      },
+      {
+        "lg": "/booths/media/04/poster-3.webp",
+        "sm": "/booths/media/04/poster-3-sm.webp",
+        "w": 720,
+        "h": 405
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/04/photo-01.webp",
+        "sm": "/booths/media/04/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-02.webp",
+        "sm": "/booths/media/04/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-03.webp",
+        "sm": "/booths/media/04/photo-03-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/04/photo-04.webp",
+        "sm": "/booths/media/04/photo-04-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-05.webp",
+        "sm": "/booths/media/04/photo-05-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-06.webp",
+        "sm": "/booths/media/04/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-07.webp",
+        "sm": "/booths/media/04/photo-07-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/04/photo-08.webp",
+        "sm": "/booths/media/04/photo-08-sm.webp",
+        "w": 1080,
+        "h": 810
+      },
+      {
+        "lg": "/booths/media/04/photo-09.webp",
+        "sm": "/booths/media/04/photo-09-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/04/photo-10.webp",
+        "sm": "/booths/media/04/photo-10-sm.webp",
+        "w": 736,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/04/photo-11.webp",
+        "sm": "/booths/media/04/photo-11-sm.webp",
+        "w": 735,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/04/photo-12.webp",
+        "sm": "/booths/media/04/photo-12-sm.webp",
+        "w": 1080,
+        "h": 810
+      }
+    ]
+  },
+  "5": {
+    "logo": {
+      "src": "/booths/media/05/logo.webp",
+      "w": 236,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/05/partner-1.webp",
+        "w": 67,
+        "h": 120,
+        "name": "Violence Ends With Us"
+      },
+      {
+        "src": "/booths/media/05/partner-2.webp",
+        "w": 213,
+        "h": 120,
+        "name": "Consuelo Zobel Alger Foundation"
+      },
+      {
+        "src": "/booths/media/05/partner-3.webp",
+        "w": 136,
+        "h": 120,
+        "name": "Kindernothilfe"
+      },
+      {
+        "src": "/booths/media/05/partner-4.webp",
+        "w": 134,
+        "h": 120,
+        "name": "PKPA"
+      },
+      {
+        "src": "/booths/media/05/partner-5.webp",
+        "w": 136,
+        "h": 120,
+        "name": "Calatrava Children & Youth Group"
+      },
+      {
+        "src": "/booths/media/05/partner-6.webp",
+        "w": 141,
+        "h": 120,
+        "name": "GAS Mataram"
+      },
+      {
+        "src": "/booths/media/05/partner-7.webp",
+        "w": 152,
+        "h": 120,
+        "name": "Bakyas Community Development Center"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/05/poster-1.webp",
+        "sm": "/booths/media/05/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/05/poster-2.webp",
+        "sm": "/booths/media/05/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/05/poster-3.webp",
+        "sm": "/booths/media/05/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/05/photo-01.webp",
+        "sm": "/booths/media/05/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-02.webp",
+        "sm": "/booths/media/05/photo-02-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/05/photo-03.webp",
+        "sm": "/booths/media/05/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/05/photo-04.webp",
+        "sm": "/booths/media/05/photo-04-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-05.webp",
+        "sm": "/booths/media/05/photo-05-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-06.webp",
+        "sm": "/booths/media/05/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-07.webp",
+        "sm": "/booths/media/05/photo-07-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/05/photo-08.webp",
+        "sm": "/booths/media/05/photo-08-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-09.webp",
+        "sm": "/booths/media/05/photo-09-sm.webp",
+        "w": 1279,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/05/photo-10.webp",
+        "sm": "/booths/media/05/photo-10-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-11.webp",
+        "sm": "/booths/media/05/photo-11-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-12.webp",
+        "sm": "/booths/media/05/photo-12-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-13.webp",
+        "sm": "/booths/media/05/photo-13-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/05/photo-14.webp",
+        "sm": "/booths/media/05/photo-14-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/05/photo-15.webp",
+        "sm": "/booths/media/05/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "6": {
+    "partners": [
+      {
+        "src": "/booths/media/06/partner-1.webp",
+        "w": 240,
+        "h": 78,
+        "name": "ChildFund Philippines"
+      },
+      {
+        "src": "/booths/media/06/partner-2.webp",
+        "w": 240,
+        "h": 114,
+        "name": "FACE"
+      },
+      {
+        "src": "/booths/media/06/partner-3.webp",
+        "w": 122,
+        "h": 120,
+        "name": "REINA"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/06/poster-1.webp",
+        "sm": "/booths/media/06/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/06/poster-2.webp",
+        "sm": "/booths/media/06/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/06/poster-3.webp",
+        "sm": "/booths/media/06/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/06/photo-01.webp",
+        "sm": "/booths/media/06/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/06/photo-02.webp",
+        "sm": "/booths/media/06/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-03.webp",
+        "sm": "/booths/media/06/photo-03-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-04.webp",
+        "sm": "/booths/media/06/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-05.webp",
+        "sm": "/booths/media/06/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-06.webp",
+        "sm": "/booths/media/06/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/06/photo-07.webp",
+        "sm": "/booths/media/06/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-08.webp",
+        "sm": "/booths/media/06/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-09.webp",
+        "sm": "/booths/media/06/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-10.webp",
+        "sm": "/booths/media/06/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-11.webp",
+        "sm": "/booths/media/06/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-12.webp",
+        "sm": "/booths/media/06/photo-12-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-13.webp",
+        "sm": "/booths/media/06/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/06/photo-14.webp",
+        "sm": "/booths/media/06/photo-14-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/06/photo-15.webp",
+        "sm": "/booths/media/06/photo-15-sm.webp",
+        "w": 1280,
+        "h": 853
+      }
+    ]
+  },
+  "7": {
+    "logo": {
+      "src": "/booths/media/07/logo.webp",
+      "w": 313,
+      "h": 320,
+      "chip": "dark"
+    },
+    "partners": [
+      {
+        "src": "/booths/media/07/partner-1.webp",
+        "w": 137,
+        "h": 120,
+        "name": "Kindernothilfe"
+      },
+      {
+        "src": "/booths/media/07/partner-2.webp",
+        "w": 186,
+        "h": 120,
+        "name": "PKPA"
+      },
+      {
+        "src": "/booths/media/07/partner-3.webp",
+        "w": 215,
+        "h": 120,
+        "name": "BMZ"
+      },
+      {
+        "src": "/booths/media/07/partner-4.webp",
+        "w": 117,
+        "h": 120,
+        "name": "Digital Safety Task Force (Palu)"
+      },
+      {
+        "src": "/booths/media/07/partner-5.webp",
+        "w": 110,
+        "h": 120,
+        "name": "Hero of Digital Protection (Medan)"
+      },
+      {
+        "src": "/booths/media/07/partner-6.webp",
+        "w": 142,
+        "h": 120,
+        "name": "Garda Asa Sasambo (Mataram)"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/07/poster-1.webp",
+        "sm": "/booths/media/07/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/07/poster-2.webp",
+        "sm": "/booths/media/07/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/07/poster-3.webp",
+        "sm": "/booths/media/07/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/07/photo-01.webp",
+        "sm": "/booths/media/07/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/07/photo-02.webp",
+        "sm": "/booths/media/07/photo-02-sm.webp",
+        "w": 1280,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/07/photo-03.webp",
+        "sm": "/booths/media/07/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/07/photo-04.webp",
+        "sm": "/booths/media/07/photo-04-sm.webp",
+        "w": 1170,
+        "h": 876
+      },
+      {
+        "lg": "/booths/media/07/photo-05.webp",
+        "sm": "/booths/media/07/photo-05-sm.webp",
+        "w": 1280,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/07/photo-06.webp",
+        "sm": "/booths/media/07/photo-06-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/07/photo-07.webp",
+        "sm": "/booths/media/07/photo-07-sm.webp",
+        "w": 1134,
+        "h": 850
+      },
+      {
+        "lg": "/booths/media/07/photo-08.webp",
+        "sm": "/booths/media/07/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/07/photo-09.webp",
+        "sm": "/booths/media/07/photo-09-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/07/photo-10.webp",
+        "sm": "/booths/media/07/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/07/photo-11.webp",
+        "sm": "/booths/media/07/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/07/photo-12.webp",
+        "sm": "/booths/media/07/photo-12-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/07/photo-13.webp",
+        "sm": "/booths/media/07/photo-13-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/07/photo-14.webp",
+        "sm": "/booths/media/07/photo-14-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/07/photo-15.webp",
+        "sm": "/booths/media/07/photo-15-sm.webp",
+        "w": 1280,
+        "h": 720
+      }
+    ]
+  },
+  "9": {
+    "logo": {
+      "src": "/booths/media/09/logo.webp",
+      "w": 320,
+      "h": 264
+    },
+    "partners": [
+      {
+        "src": "/booths/media/09/partner-1.webp",
+        "w": 240,
+        "h": 75,
+        "name": "Childlight"
+      },
+      {
+        "src": "/booths/media/09/partner-2.webp",
+        "w": 198,
+        "h": 120,
+        "name": "INDDICA"
+      },
+      {
+        "src": "/booths/media/09/partner-3.webp",
+        "w": 123,
+        "h": 120,
+        "name": "LGU Malay"
+      },
+      {
+        "src": "/booths/media/09/partner-4.webp",
+        "w": 130,
+        "h": 120,
+        "name": "Mary Help of Christians Parish"
+      },
+      {
+        "src": "/booths/media/09/partner-5.webp",
+        "w": 120,
+        "h": 120,
+        "name": "Municipality of Malay"
+      },
+      {
+        "src": "/booths/media/09/partner-6.webp",
+        "w": 120,
+        "h": 120,
+        "name": "Salesians of Don Bosco"
+      },
+      {
+        "src": "/booths/media/09/partner-7.webp",
+        "w": 120,
+        "h": 120,
+        "name": "UNICEF"
+      },
+      {
+        "src": "/booths/media/09/partner-8.webp",
+        "w": 115,
+        "h": 120,
+        "name": "UNSW Sydney"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/09/poster-1.webp",
+        "sm": "/booths/media/09/poster-1-sm.webp",
+        "w": 1599,
+        "h": 899
+      },
+      {
+        "lg": "/booths/media/09/poster-2.webp",
+        "sm": "/booths/media/09/poster-2-sm.webp",
+        "w": 1599,
+        "h": 899
+      },
+      {
+        "lg": "/booths/media/09/poster-3.webp",
+        "sm": "/booths/media/09/poster-3-sm.webp",
+        "w": 1599,
+        "h": 899
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/09/photo-01.webp",
+        "sm": "/booths/media/09/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/09/photo-02.webp",
+        "sm": "/booths/media/09/photo-02-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-03.webp",
+        "sm": "/booths/media/09/photo-03-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-04.webp",
+        "sm": "/booths/media/09/photo-04-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-05.webp",
+        "sm": "/booths/media/09/photo-05-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-06.webp",
+        "sm": "/booths/media/09/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/09/photo-07.webp",
+        "sm": "/booths/media/09/photo-07-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-08.webp",
+        "sm": "/booths/media/09/photo-08-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/09/photo-09.webp",
+        "sm": "/booths/media/09/photo-09-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-10.webp",
+        "sm": "/booths/media/09/photo-10-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-11.webp",
+        "sm": "/booths/media/09/photo-11-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/09/photo-12.webp",
+        "sm": "/booths/media/09/photo-12-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-13.webp",
+        "sm": "/booths/media/09/photo-13-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-14.webp",
+        "sm": "/booths/media/09/photo-14-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/09/photo-15.webp",
+        "sm": "/booths/media/09/photo-15-sm.webp",
+        "w": 960,
+        "h": 1280
+      }
+    ]
+  },
+  "10": {
+    "logo": {
+      "src": "/booths/media/10/logo.webp",
+      "w": 320,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/10/partner-1.webp",
+        "w": 144,
+        "h": 120,
+        "name": "CPTCSA"
+      },
+      {
+        "src": "/booths/media/10/partner-2.webp",
+        "w": 140,
+        "h": 120,
+        "name": "Kindernothilfe"
+      },
+      {
+        "src": "/booths/media/10/partner-3.webp",
+        "w": 221,
+        "h": 120,
+        "name": "German Cooperation"
+      },
+      {
+        "src": "/booths/media/10/partner-4.webp",
+        "w": 121,
+        "h": 120,
+        "name": "LGU Liloy"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/10/poster-1.webp",
+        "sm": "/booths/media/10/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/10/poster-2.webp",
+        "sm": "/booths/media/10/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/10/poster-3.webp",
+        "sm": "/booths/media/10/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/10/photo-01.webp",
+        "sm": "/booths/media/10/photo-01-sm.webp",
+        "w": 1280,
+        "h": 959
+      },
+      {
+        "lg": "/booths/media/10/photo-02.webp",
+        "sm": "/booths/media/10/photo-02-sm.webp",
+        "w": 1280,
+        "h": 959
+      },
+      {
+        "lg": "/booths/media/10/photo-03.webp",
+        "sm": "/booths/media/10/photo-03-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/10/photo-04.webp",
+        "sm": "/booths/media/10/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-05.webp",
+        "sm": "/booths/media/10/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-06.webp",
+        "sm": "/booths/media/10/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/10/photo-07.webp",
+        "sm": "/booths/media/10/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-08.webp",
+        "sm": "/booths/media/10/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-09.webp",
+        "sm": "/booths/media/10/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-10.webp",
+        "sm": "/booths/media/10/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-11.webp",
+        "sm": "/booths/media/10/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-12.webp",
+        "sm": "/booths/media/10/photo-12-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-13.webp",
+        "sm": "/booths/media/10/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/10/photo-14.webp",
+        "sm": "/booths/media/10/photo-14-sm.webp",
+        "w": 1280,
+        "h": 959
+      },
+      {
+        "lg": "/booths/media/10/photo-15.webp",
+        "sm": "/booths/media/10/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "11": {
+    "logo": {
+      "src": "/booths/media/11/logo.webp",
+      "w": 320,
+      "h": 172
+    },
+    "partners": [
+      {
+        "src": "/booths/media/11/partner-1.webp",
+        "w": 141,
+        "h": 120,
+        "name": "HANDS Nepal"
+      },
+      {
+        "src": "/booths/media/11/partner-2.webp",
+        "w": 119,
+        "h": 120,
+        "name": "Western Samar Youth Advisory Panel"
+      },
+      {
+        "src": "/booths/media/11/partner-3.webp",
+        "w": 120,
+        "h": 120,
+        "name": "Young Hearts Media"
+      },
+      {
+        "src": "/booths/media/11/partner-4.webp",
+        "w": 113,
+        "h": 120,
+        "name": "Edmajni | KULNA (Jordan)"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/11/poster-1.webp",
+        "sm": "/booths/media/11/poster-1-sm.webp",
+        "w": 1279,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/11/poster-2.webp",
+        "sm": "/booths/media/11/poster-2-sm.webp",
+        "w": 1279,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/11/poster-3.webp",
+        "sm": "/booths/media/11/poster-3-sm.webp",
+        "w": 1279,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/11/poster-4.webp",
+        "sm": "/booths/media/11/poster-4-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/11/poster-5.webp",
+        "sm": "/booths/media/11/poster-5-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/11/poster-6.webp",
+        "sm": "/booths/media/11/poster-6-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/11/poster-7.webp",
+        "sm": "/booths/media/11/poster-7-sm.webp",
+        "w": 1599,
+        "h": 899
+      },
+      {
+        "lg": "/booths/media/11/poster-8.webp",
+        "sm": "/booths/media/11/poster-8-sm.webp",
+        "w": 1599,
+        "h": 899
+      },
+      {
+        "lg": "/booths/media/11/poster-9.webp",
+        "sm": "/booths/media/11/poster-9-sm.webp",
+        "w": 1599,
+        "h": 899
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/11/photo-01.webp",
+        "sm": "/booths/media/11/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/11/photo-02.webp",
+        "sm": "/booths/media/11/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/11/photo-03.webp",
+        "sm": "/booths/media/11/photo-03-sm.webp",
+        "w": 960,
+        "h": 1280
+      },
+      {
+        "lg": "/booths/media/11/photo-04.webp",
+        "sm": "/booths/media/11/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/11/photo-05.webp",
+        "sm": "/booths/media/11/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/11/photo-06.webp",
+        "sm": "/booths/media/11/photo-06-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/11/photo-07.webp",
+        "sm": "/booths/media/11/photo-07-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/11/photo-08.webp",
+        "sm": "/booths/media/11/photo-08-sm.webp",
+        "w": 800,
+        "h": 600
+      },
+      {
+        "lg": "/booths/media/11/photo-09.webp",
+        "sm": "/booths/media/11/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/11/photo-10.webp",
+        "sm": "/booths/media/11/photo-10-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/11/photo-11.webp",
+        "sm": "/booths/media/11/photo-11-sm.webp",
+        "w": 800,
+        "h": 533
+      },
+      {
+        "lg": "/booths/media/11/photo-12.webp",
+        "sm": "/booths/media/11/photo-12-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/11/photo-13.webp",
+        "sm": "/booths/media/11/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/11/photo-14.webp",
+        "sm": "/booths/media/11/photo-14-sm.webp",
+        "w": 800,
+        "h": 600
+      },
+      {
+        "lg": "/booths/media/11/photo-15.webp",
+        "sm": "/booths/media/11/photo-15-sm.webp",
+        "w": 1280,
+        "h": 853
+      }
+    ]
+  },
+  "15": {
+    "partners": [
+      {
+        "src": "/booths/media/15/partner-1.webp",
+        "w": 141,
+        "h": 120,
+        "name": "Children of India Foundation"
+      },
+      {
+        "src": "/booths/media/15/partner-2.webp",
+        "w": 240,
+        "h": 85,
+        "name": "Terre des Hommes Netherlands"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/15/poster-1.webp",
+        "sm": "/booths/media/15/poster-1-sm.webp",
+        "w": 968,
+        "h": 727
+      },
+      {
+        "lg": "/booths/media/15/poster-2.webp",
+        "sm": "/booths/media/15/poster-2-sm.webp",
+        "w": 1035,
+        "h": 777
+      },
+      {
+        "lg": "/booths/media/15/poster-3.webp",
+        "sm": "/booths/media/15/poster-3-sm.webp",
+        "w": 1023,
+        "h": 766
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/15/photo-01.webp",
+        "sm": "/booths/media/15/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-02.webp",
+        "sm": "/booths/media/15/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-03.webp",
+        "sm": "/booths/media/15/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/15/photo-04.webp",
+        "sm": "/booths/media/15/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-05.webp",
+        "sm": "/booths/media/15/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-06.webp",
+        "sm": "/booths/media/15/photo-06-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-07.webp",
+        "sm": "/booths/media/15/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-08.webp",
+        "sm": "/booths/media/15/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-09.webp",
+        "sm": "/booths/media/15/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-10.webp",
+        "sm": "/booths/media/15/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-11.webp",
+        "sm": "/booths/media/15/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-12.webp",
+        "sm": "/booths/media/15/photo-12-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-13.webp",
+        "sm": "/booths/media/15/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-14.webp",
+        "sm": "/booths/media/15/photo-14-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/15/photo-15.webp",
+        "sm": "/booths/media/15/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "18": {
+    "logo": {
+      "src": "/booths/media/18/logo.webp",
+      "w": 320,
+      "h": 320
+    },
+    "partners": [
+      {
+        "src": "/booths/media/18/partner-1.webp",
+        "w": 240,
+        "h": 92,
+        "name": "WYESHR"
+      },
+      {
+        "src": "/booths/media/18/partner-2.webp",
+        "w": 240,
+        "h": 42,
+        "name": "Terre des Hommes Netherlands"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/18/poster-1.webp",
+        "sm": "/booths/media/18/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/18/poster-2.webp",
+        "sm": "/booths/media/18/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/18/poster-3.webp",
+        "sm": "/booths/media/18/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/18/photo-01.webp",
+        "sm": "/booths/media/18/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-02.webp",
+        "sm": "/booths/media/18/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-03.webp",
+        "sm": "/booths/media/18/photo-03-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-04.webp",
+        "sm": "/booths/media/18/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-05.webp",
+        "sm": "/booths/media/18/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-06.webp",
+        "sm": "/booths/media/18/photo-06-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-07.webp",
+        "sm": "/booths/media/18/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-08.webp",
+        "sm": "/booths/media/18/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-09.webp",
+        "sm": "/booths/media/18/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-10.webp",
+        "sm": "/booths/media/18/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-11.webp",
+        "sm": "/booths/media/18/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-12.webp",
+        "sm": "/booths/media/18/photo-12-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-13.webp",
+        "sm": "/booths/media/18/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-14.webp",
+        "sm": "/booths/media/18/photo-14-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/18/photo-15.webp",
+        "sm": "/booths/media/18/photo-15-sm.webp",
+        "w": 1280,
+        "h": 853
+      }
+    ]
+  },
+  "19": {
+    "logo": {
+      "src": "/booths/media/19/logo.webp",
+      "w": 320,
+      "h": 185
+    },
+    "partners": [
+      {
+        "src": "/booths/media/19/partner-1.webp",
+        "w": 117,
+        "h": 120,
+        "name": "CoPE Inc."
+      },
+      {
+        "src": "/booths/media/19/partner-2.webp",
+        "w": 240,
+        "h": 85,
+        "name": "Terre des Hommes Netherlands"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/19/poster-1.webp",
+        "sm": "/booths/media/19/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/19/poster-2.webp",
+        "sm": "/booths/media/19/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/19/poster-3.webp",
+        "sm": "/booths/media/19/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/19/photo-01.webp",
+        "sm": "/booths/media/19/photo-01-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-02.webp",
+        "sm": "/booths/media/19/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-03.webp",
+        "sm": "/booths/media/19/photo-03-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-04.webp",
+        "sm": "/booths/media/19/photo-04-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-05.webp",
+        "sm": "/booths/media/19/photo-05-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/19/photo-06.webp",
+        "sm": "/booths/media/19/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-07.webp",
+        "sm": "/booths/media/19/photo-07-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-08.webp",
+        "sm": "/booths/media/19/photo-08-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-09.webp",
+        "sm": "/booths/media/19/photo-09-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-10.webp",
+        "sm": "/booths/media/19/photo-10-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/19/photo-11.webp",
+        "sm": "/booths/media/19/photo-11-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "20": {
+    "logo": {
+      "src": "/booths/media/20/logo.webp",
+      "w": 320,
+      "h": 184
+    },
+    "partners": [
+      {
+        "src": "/booths/media/20/partner-1.webp",
+        "w": 240,
+        "h": 76,
+        "name": "ChildFund Sri Lanka"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/20/poster-1.webp",
+        "sm": "/booths/media/20/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/20/poster-2.webp",
+        "sm": "/booths/media/20/poster-2-sm.webp",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "lg": "/booths/media/20/poster-3.webp",
+        "sm": "/booths/media/20/poster-3-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/20/photo-01.webp",
+        "sm": "/booths/media/20/photo-01-sm.webp",
+        "w": 1280,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/20/photo-02.webp",
+        "sm": "/booths/media/20/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-03.webp",
+        "sm": "/booths/media/20/photo-03-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-04.webp",
+        "sm": "/booths/media/20/photo-04-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-05.webp",
+        "sm": "/booths/media/20/photo-05-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-06.webp",
+        "sm": "/booths/media/20/photo-06-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-07.webp",
+        "sm": "/booths/media/20/photo-07-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-08.webp",
+        "sm": "/booths/media/20/photo-08-sm.webp",
+        "w": 1280,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/20/photo-09.webp",
+        "sm": "/booths/media/20/photo-09-sm.webp",
+        "w": 1280,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/20/photo-10.webp",
+        "sm": "/booths/media/20/photo-10-sm.webp",
+        "w": 1280,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/20/photo-11.webp",
+        "sm": "/booths/media/20/photo-11-sm.webp",
+        "w": 1280,
+        "h": 718
+      },
+      {
+        "lg": "/booths/media/20/photo-12.webp",
+        "sm": "/booths/media/20/photo-12-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-13.webp",
+        "sm": "/booths/media/20/photo-13-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-14.webp",
+        "sm": "/booths/media/20/photo-14-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/20/photo-15.webp",
+        "sm": "/booths/media/20/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "21": {
+    "logo": {
+      "src": "/booths/media/21/logo.webp",
+      "w": 319,
+      "h": 320
+    },
+    "posters": [
+      {
+        "lg": "/booths/media/21/poster-1.webp",
+        "sm": "/booths/media/21/poster-1-sm.webp",
+        "w": 1280,
+        "h": 720
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/21/photo-01.webp",
+        "sm": "/booths/media/21/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-02.webp",
+        "sm": "/booths/media/21/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-03.webp",
+        "sm": "/booths/media/21/photo-03-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-04.webp",
+        "sm": "/booths/media/21/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-05.webp",
+        "sm": "/booths/media/21/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-06.webp",
+        "sm": "/booths/media/21/photo-06-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-07.webp",
+        "sm": "/booths/media/21/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/21/photo-08.webp",
+        "sm": "/booths/media/21/photo-08-sm.webp",
+        "w": 853,
+        "h": 1280
+      }
+    ]
+  },
+  "22": {
+    "logo": {
+      "src": "/booths/media/22/logo.webp",
+      "w": 187,
+      "h": 143
+    },
+    "partners": [
+      {
+        "src": "/booths/media/22/partner-1.webp",
+        "w": 240,
+        "h": 85,
+        "name": "Terre des Hommes Netherlands"
+      },
+      {
+        "src": "/booths/media/22/partner-2.webp",
+        "w": 240,
+        "h": 61,
+        "name": "Terre des Hommes Germany"
+      },
+      {
+        "src": "/booths/media/22/partner-3.webp",
+        "w": 119,
+        "h": 120,
+        "name": "Volkswagen Group Works Council"
+      },
+      {
+        "src": "/booths/media/22/partner-4.webp",
+        "w": 240,
+        "h": 61,
+        "name": "Dreikönigsaktion"
+      },
+      {
+        "src": "/booths/media/22/partner-5.webp",
+        "w": 240,
+        "h": 119,
+        "name": "Fondazione Beta"
+      },
+      {
+        "src": "/booths/media/22/partner-6.webp",
+        "w": 240,
+        "h": 101,
+        "name": "Gesundes Afrika"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/22/poster-1.webp",
+        "sm": "/booths/media/22/poster-1-sm.webp",
+        "w": 1024,
+        "h": 1536
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/22/photo-01.webp",
+        "sm": "/booths/media/22/photo-01-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/22/photo-02.webp",
+        "sm": "/booths/media/22/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/22/photo-03.webp",
+        "sm": "/booths/media/22/photo-03-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/22/photo-04.webp",
+        "sm": "/booths/media/22/photo-04-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/22/photo-05.webp",
+        "sm": "/booths/media/22/photo-05-sm.webp",
+        "w": 1280,
+        "h": 853
+      }
+    ]
+  },
+  "23": {
+    "logo": {
+      "src": "/booths/media/23/logo.webp",
+      "w": 320,
+      "h": 113
+    },
+    "partners": [
+      {
+        "src": "/booths/media/23/partner-1.webp",
+        "w": 240,
+        "h": 48,
+        "name": "World Vision"
+      },
+      {
+        "src": "/booths/media/23/partner-2.webp",
+        "w": 240,
+        "h": 67,
+        "name": "CHAMP"
+      },
+      {
+        "src": "/booths/media/23/partner-3.webp",
+        "w": 240,
+        "h": 103,
+        "chip": "dark",
+        "name": "Young Minds Camp"
+      }
+    ],
+    "posters": [
+      {
+        "lg": "/booths/media/23/poster-1.webp",
+        "sm": "/booths/media/23/poster-1-sm.webp",
+        "w": 1600,
+        "h": 900
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/23/photo-01.webp",
+        "sm": "/booths/media/23/photo-01-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/23/photo-02.webp",
+        "sm": "/booths/media/23/photo-02-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/23/photo-03.webp",
+        "sm": "/booths/media/23/photo-03-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/23/photo-04.webp",
+        "sm": "/booths/media/23/photo-04-sm.webp",
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "lg": "/booths/media/23/photo-05.webp",
+        "sm": "/booths/media/23/photo-05-sm.webp",
+        "w": 1280,
+        "h": 719
+      },
+      {
+        "lg": "/booths/media/23/photo-06.webp",
+        "sm": "/booths/media/23/photo-06-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-07.webp",
+        "sm": "/booths/media/23/photo-07-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-08.webp",
+        "sm": "/booths/media/23/photo-08-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-09.webp",
+        "sm": "/booths/media/23/photo-09-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-10.webp",
+        "sm": "/booths/media/23/photo-10-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-11.webp",
+        "sm": "/booths/media/23/photo-11-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-12.webp",
+        "sm": "/booths/media/23/photo-12-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-13.webp",
+        "sm": "/booths/media/23/photo-13-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/23/photo-14.webp",
+        "sm": "/booths/media/23/photo-14-sm.webp",
+        "w": 1280,
+        "h": 960
+      },
+      {
+        "lg": "/booths/media/23/photo-15.webp",
+        "sm": "/booths/media/23/photo-15-sm.webp",
+        "w": 1280,
+        "h": 960
+      }
+    ]
+  },
+  "24": {
+    "logo": {
+      "src": "/booths/media/24/logo.webp",
+      "w": 320,
+      "h": 158
+    },
+    "partners": [
+      {
+        "src": "/booths/media/24/partner-1.webp",
+        "w": 240,
+        "h": 55,
+        "name": "Global Youth-Led Movement on Ending Violence Against Children"
+      }
+    ],
+    "photos": [
+      {
+        "lg": "/booths/media/24/photo-01.webp",
+        "sm": "/booths/media/24/photo-01-sm.webp",
+        "w": 1280,
+        "h": 914
+      },
+      {
+        "lg": "/booths/media/24/photo-02.webp",
+        "sm": "/booths/media/24/photo-02-sm.webp",
+        "w": 1280,
+        "h": 853
+      },
+      {
+        "lg": "/booths/media/24/photo-03.webp",
+        "sm": "/booths/media/24/photo-03-sm.webp",
+        "w": 1280,
+        "h": 726
+      },
+      {
+        "lg": "/booths/media/24/photo-04.webp",
+        "sm": "/booths/media/24/photo-04-sm.webp",
+        "w": 1280,
+        "h": 866
+      },
+      {
+        "lg": "/booths/media/24/photo-05.webp",
+        "sm": "/booths/media/24/photo-05-sm.webp",
+        "w": 1280,
+        "h": 854
+      },
+      {
+        "lg": "/booths/media/24/photo-06.webp",
+        "sm": "/booths/media/24/photo-06-sm.webp",
+        "w": 1280,
+        "h": 854
+      },
+      {
+        "lg": "/booths/media/24/photo-07.webp",
+        "sm": "/booths/media/24/photo-07-sm.webp",
+        "w": 803,
+        "h": 574
+      }
+    ]
+  }
+}

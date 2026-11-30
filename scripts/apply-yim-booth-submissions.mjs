@@ -2,7 +2,9 @@
  * Merge YIM booth spreadsheet rows into src/data/booths.json.
  *
  * Hall floor booth numbers (1–24) stay fixed. Upload spreadsheet ids are different;
- * HALL_TO_UPLOAD maps hall id → submission id.
+ * HALL_TO_UPLOAD maps hall id → submission id. src/data/booth-overrides.json is applied last:
+ * content the response sheet lacks (booth 11, Plan International's own sheet) and quiz answer keys.
+ * Logos and photos come from scripts/build_booth_media.py and are left untouched here.
  *
  * Usage: node scripts/apply-yim-booth-submissions.mjs
  */
@@ -14,6 +16,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const BOOTHS_PATH = resolve(ROOT, 'src/data/booths.json');
 const SUBMISSIONS_PATH = resolve(ROOT, 'src/data/yim-booth-submissions.json');
+const OVERRIDES_PATH = resolve(ROOT, 'src/data/booth-overrides.json');
 
 /** Hall booth id → upload spreadsheet id. Unmapped hall booths stay placeholder. */
 export const HALL_TO_UPLOAD = {
@@ -24,6 +27,7 @@ export const HALL_TO_UPLOAD = {
   5: 8,   // Her Life, Her Choice
   6: 23,  // Eco-Scouts
   7: 2,   // Secure Shield
+  8: 19,  // GOOD for a Sustainable Future (backwall art and the live pitch at booth 8)
   9: 17,  // Gain Line
   10: 12, // Project SAFE / SAFE SCAN
   14: 11, // PAUSE
@@ -36,6 +40,7 @@ export const HALL_TO_UPLOAD = {
   21: 3,  // Empower Chatbot (Tiger)
   22: 4,  // Time to Play (Simba)
   23: 13, // C4C
+  24: 16, // Restless Development / Global Youth-Led Movement on EVAC (backwall art)
 };
 
 const EMPTY_QUIZ = {
@@ -252,6 +257,15 @@ function parseQuiz(quizText, boothName) {
   };
 }
 
+/** Some rows pasted the form's own instructions above the summary; drop those paragraphs. */
+function cleanAbout(text) {
+  return clean(text)
+    .split(/\n\s*\n/)
+    .filter((p) => !/^(Submit the project identity|Prepare 80-150 words|Write here 80-150 words)/i.test(p.trim()))
+    .join('\n\n')
+    .trim();
+}
+
 function applySubmission(booth, sub) {
   const name = clean(sub.display) || clean(sub.project) || booth.name;
   const { links, socials } = parseLinksAndSocials(sub.links);
@@ -269,7 +283,8 @@ function applySubmission(booth, sub) {
     category: clean(sub.track) || booth.category,
     theme: clean(sub.track) || booth.theme,
     organization: clean(sub.team) || booth.organization,
-    overview: clean(sub.about) || booth.overview,
+    overview: cleanAbout(sub.about) || booth.overview,
+    country: clean(sub.country) || booth.country || undefined,
     placeholder: false,
     stats,
     reachText: reachText || undefined,
@@ -284,25 +299,43 @@ function applySubmission(booth, sub) {
   };
 }
 
-export { parseQuiz, parseLinksAndSocials, extractStats, applySubmission };
+/** Booth fields and answer-keyed quizzes from booth-overrides.json. */
+function applyOverride(booth, ov) {
+  if (!ov) return booth;
+  const next = { ...booth, ...(ov.booth || {}) };
+  if (ov.quiz && Array.isArray(ov.quiz.questions) && ov.quiz.questions.length) {
+    const questions = ov.quiz.questions.slice(0, 6);
+    next.quiz = {
+      title: `${next.name} quiz`,
+      passScore: Math.min(2, questions.length),
+      custom: true,
+      answerSource: ov.quiz.answerSource || 'team',
+      questions,
+    };
+  }
+  return next;
+}
+
+export { parseQuiz, parseLinksAndSocials, extractStats, applySubmission, applyOverride };
 
 function main() {
   const booths = JSON.parse(readFileSync(BOOTHS_PATH, 'utf8'));
   const submissions = JSON.parse(readFileSync(SUBMISSIONS_PATH, 'utf8'));
   const byUploadId = new Map(submissions.map((s) => [Number(s.id), s]));
+  const overrides = JSON.parse(readFileSync(OVERRIDES_PATH, 'utf8'));
 
   let applied = 0;
   let quizzes = 0;
   const out = booths.map((booth) => {
+    let next = booth;
     const uploadId = HALL_TO_UPLOAD[booth.id];
-    if (!uploadId) return booth;
-    const sub = byUploadId.get(uploadId);
-    if (!sub) {
-      console.warn(`No submission ${uploadId} for hall booth ${booth.id}`);
-      return booth;
+    const sub = uploadId ? byUploadId.get(uploadId) : null;
+    if (uploadId && !sub) console.warn(`No submission ${uploadId} for hall booth ${booth.id}`);
+    if (sub) {
+      next = applySubmission(booth, sub);
+      applied += 1;
     }
-    const next = applySubmission(booth, sub);
-    applied += 1;
+    next = applyOverride(next, overrides[String(booth.id)]);
     if (next.quiz?.custom) quizzes += 1;
     return next;
   });

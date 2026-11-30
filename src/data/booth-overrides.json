@@ -1,0 +1,118 @@
+{
+  "_about": "Applied by scripts/apply-yim-booth-submissions.mjs after the spreadsheet rows. Booth content the response sheet does not carry: booth 11 (Plan International's consolidated sheet), and quiz answer keys. answerSource 'team' = the team marked the answers in its own file; 'inferred' = the team gave questions without a key and the answers follow from the team's own project summary, so confirm them with the team when possible.",
+  "2": {
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "Plan International 6-country sheet (Indonesia row); answers from the team's own summary",
+      "questions": [
+        { "prompt": "What is the next stage for Voice 4 Change's 10 selected youth advocates?", "choices": ["Attend another two-day training in Laos", "Implement local activities to take action on CEFM with mentorship", "Conduct research on CEFM in Xaysomboun Province"], "correctIndex": 1 },
+        { "prompt": "Which factor helps a young person avoid child, early and forced marriage (CEFM)?", "choices": ["Poverty and economic insecurity", "Family conflict and disagreements", "Easy access to education"], "correctIndex": 2 },
+        { "prompt": "How many team members and countries are represented in the Voice 4 Change team?", "choices": ["3 members from 4 countries", "4 members from 3 countries", "4 members from 4 countries"], "correctIndex": 1 }
+      ]
+    }
+  },
+  "7": {
+    "quiz": {
+      "answerSource": "team",
+      "source": "Secure Shield/Quiz/Quiz_Secure Shield.txt",
+      "questions": [
+        { "prompt": "Which situation is the strongest warning sign of online grooming?", "choices": ["Someone your age invites you to play an online game.", "An online friend gradually asks you to keep your conversations secret from your parents.", "Someone comments positively on your artwork.", "A classmate sends you a funny video."], "correctIndex": 1 },
+        { "prompt": "Which of the following is NOT necessarily a sign of online grooming?", "choices": ["Giving frequent compliments to gain someone's trust.", "Asking a child to move the conversation to a private platform.", "Respecting a child's boundaries when they say they are uncomfortable.", "Offering gifts in exchange for personal photos."], "correctIndex": 2 },
+        { "prompt": "In which cities in Indonesia was the Secure Shield video project conducted?", "choices": ["Jakarta, Bandung and Surabaya", "Medan, Palu and Lombok", "Medan, Bali and Makassar", "Palu, Jakarta and Yogyakarta"], "correctIndex": 1 }
+      ]
+    }
+  },
+  "8": {
+    "booth": {
+      "category": "Sexual Exploitation of Children, Child Marriage, Child Trafficking",
+      "theme": "Sexual Exploitation of Children, Child Marriage, Child Trafficking"
+    }
+  },
+  "11": {
+    "booth": {
+      "name": "Youth in Action for Safe Spaces for Every Child",
+      "organization": "Plan International",
+      "country": "Nepal · Philippines · Jordan · Bangladesh",
+      "placeholder": false,
+      "overview": "Plan International's booth brings together youth-led projects from four countries, each tackling a different barrier to safe spaces for children: accountability for local services, girls' safety online and in emergencies, inclusion of children with disabilities, and safe reporting in schools.\n\nNepal: SLAS (Strengthening Local Accountability System through Youth Engagement)\nWeak citizen participation left youth and marginalised groups out of decisions on local services. Run by HANDS Nepal with Plan International Nepal in Kamalamai and Dudhauli municipalities, Sindhuli (January 2024 to June 2026), SLAS trained 66 youth volunteers to use the Young Citizen Score Card to assess 18 schools and 12 health facilities, through 120 focus groups, 30 interface meetings and 85 follow-ups. Outcomes: 75 action plans (20 implemented), a Joint Monitoring Group, 85 youth media contents and two draft youth policy guidelines.\n\nPhilippines: HerScreen: Stories from the Edge (Sa Likod ng Lente)\nA short-film campaign by the Western Samar Youth Advisory Panel with Young Hearts Media and Plan International Pilipinas. The films bring girls' real challenges to the screen: online sexual abuse and exploitation of children (OSAEC), the exclusion of persons with disabilities during emergencies, and limited opportunities for girls in education and work. They premiered on International Day of the Girl 2025; 63 service providers committed to supporting girls, and measures on OSAEC, child marriage and protecting children in emergencies were adopted in several municipalities.\n\nJordan: Edmajni | KULNA (Include Me – All of Us)\nInspired by a student who attended an inclusive school but could not join physical education, Edmajni promotes meaningful inclusion of children with and without disabilities. After a Citizen Card assessment and five focus groups, it proposes a teacher guidance booklet on disability rights and inclusive teaching, inclusive classroom activities and accessible school sports, piloted in two to three schools.\n\nBangladesh: ChildVoice\nA school-based Safety Corner that combines fact-checking and online-safety sessions with a secure concern box, a QR-based reporting channel and a designated adult focal person, so children exposed to misinformation, harassment or bullying online have a safe way to seek help. Piloted in Feni, with plans to expand to Chattogram and Rangamati.",
+      "reachText": "Nepal (SLAS): 66 youth volunteers under 24 (48 female, 18 male); 828 participations by adolescents (436 girls, 392 boys); 3,151 adults and community members, including 104 persons with disabilities; 18 secondary schools, 12 health facilities and 12 media outlets; 85 youth media contents.\nPhilippines (HerScreen): 25 young people (20 female, 5 male) made the films; 63 service providers committed to action; screened at a Family Day attended by 5,188 sponsored children and their families.\nJordan (Edmajni): planned pilot with 90 children aged 6–18 with and without disabilities and 45 teachers and parents across three schools.\nBangladesh (ChildVoice): initial outreach in 4–5 schools in Feni; six schools planned across Feni, Chattogram and Rangamati.",
+      "stats": [
+        { "value": "66", "label": "Youth volunteers (Nepal)" },
+        { "value": "3,151", "label": "Adults engaged (Nepal)" },
+        { "value": "63", "label": "Service providers committed (Philippines)" },
+        { "value": "5,188", "label": "Children at screenings (Philippines)" }
+      ],
+      "links": [],
+      "socials": {},
+      "contact": { "email": "vdffeni@gmail.com" }
+    },
+    "quiz": {
+      "answerSource": "team",
+      "source": "Plan International 6-country sheet (Philippines and Jordan rows, answers marked by the teams)",
+      "questions": [
+        { "prompt": "A stranger online asks you to send private photos or keep a \"secret\" from your parents. What should you do?", "choices": ["Send them if the person seems friendly", "Keep the secret so you don't get in trouble", "Stop replying, don't share anything, and tell a trusted adult", "Ask your friends to chat with the person instead"], "correctIndex": 2 },
+        { "prompt": "During typhoons, floods or earthquakes, who is often left out because services are not accessible to them?", "choices": ["Persons with disabilities, including girls with disabilities", "Only people who live near the city", "Only adults", "No one. Everyone gets the same help"], "correctIndex": 0 },
+        { "prompt": "What is the difference between inclusion and simply being present at school?", "choices": ["Inclusion means children are physically present only.", "Inclusion means every child can participate, feel respected, and belong.", "Inclusion means children with disabilities must learn separately."], "correctIndex": 1 }
+      ]
+    }
+  },
+  "16": {
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "Response sheet (Safe Together); myth-or-reality statements",
+      "questions": [
+        { "prompt": "Myth or reality: Only strangers are dangerous online.", "choices": ["Myth", "Reality"], "correctIndex": 0 },
+        { "prompt": "Myth or reality: When my social media account is on private mode, it is completely safe.", "choices": ["Myth", "Reality"], "correctIndex": 0 },
+        { "prompt": "Myth or reality: Just because something is viral online does not mean it is true.", "choices": ["Myth", "Reality"], "correctIndex": 1 }
+      ]
+    }
+  },
+  "18": {
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "RED ANT MOVEMENT_WYESHR_SMGC.docx (four generations of youth leadership; initiated in 2021)",
+      "questions": [
+        { "prompt": "Which generation of young leaders is currently leading the RED ANT Movement?", "choices": ["4th generation", "3rd generation"], "correctIndex": 0 },
+        { "prompt": "In which year was the RED ANT Movement established?", "choices": ["2023 AD", "2021 AD"], "correctIndex": 1 },
+        { "prompt": "What are the two innovative initiatives introduced by RED ANT parents?", "choices": ["Online Safety Capsule and Online Safety First Aid Box", "RED ANT Ecosystem and passing the baton"], "correctIndex": 0 }
+      ]
+    }
+  },
+  "21": {
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "Response sheet (Empower Chatbot)",
+      "questions": [
+        { "prompt": "A 16-year-old receives conflicting information online about contraception and is unsure which source to trust. What is the most appropriate first step?", "choices": ["Rely on whichever answer has the most likes or comments", "Seek information from a reliable, confidential and age-appropriate health information source", "Ask friends and follow the advice that most people agree with"], "correctIndex": 1 },
+        { "prompt": "Why is a referral function important in an SRHR chatbot such as Empower?", "choices": ["A chatbot can provide information but cannot replace services that need qualified health professionals", "Young people should avoid discussing health concerns directly with service providers", "Referrals let the chatbot collect personal information from every user"], "correctIndex": 0 },
+        { "prompt": "Which is the strongest example of a digital safety risk for adolescents seeking SRHR information online?", "choices": ["Receiving non-judgmental information from a verified health-information platform", "Being asked to share personal information or intimate images in exchange for health advice", "Using a platform that provides information in a language the user understands"], "correctIndex": 1 },
+        { "prompt": "A young person asks a chatbot a sensitive SRHR question but does not want their identity revealed. Which feature matters most for trust?", "choices": ["The chatbot remembers the user's personal details to personalise future conversations", "The chatbot prioritises confidentiality and minimises collection of personal information", "The chatbot automatically shares the conversation with the user's family"], "correctIndex": 1 }
+      ]
+    }
+  },
+  "23": {
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "Response sheet (Children for Change)",
+      "questions": [
+        { "prompt": "What does child-led research mean?", "choices": ["Adults decide everything", "Children help lead the research and share their own findings", "Children only answer questions"], "correctIndex": 1 },
+        { "prompt": "Why is child-led research important in ending violence against children?", "choices": ["It gives children more homework", "It helps children identify problems and suggest solutions based on their experiences", "It replaces all adult research"], "correctIndex": 1 },
+        { "prompt": "What should happen after children complete their research?", "choices": ["Keep the findings private", "Start a completely new project", "Share the evidence and recommendations to help influence positive change"], "correctIndex": 2 }
+      ]
+    }
+  },
+  "24": {
+    "booth": {
+      "name": "Youth-Led Solutions to End Violence Against Children",
+      "organization": "Restless Development · Global Youth-Led Movement on Ending Violence Against Children"
+    },
+    "quiz": {
+      "answerSource": "inferred",
+      "source": "Response sheet (Restless Development); answers from the team's own summary (6 countries; hackathons)",
+      "questions": [
+        { "prompt": "How many countries were part of this programme to develop youth-led solutions on preventing sexual violence against children?", "choices": ["3", "9", "6"], "correctIndex": 2 },
+        { "prompt": "What methodology did young people use to co-create solutions to prevent sexual violence against children?", "choices": ["Hackathons", "Idea labs", "Design sprints"], "correctIndex": 0 }
+      ]
+    }
+  }
+}

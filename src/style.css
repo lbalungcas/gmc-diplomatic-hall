@@ -1191,6 +1191,178 @@ body.touch-device #proximity-prompt:active { transform: translateX(-50%) scale(0
 
 .action-photos-grid:empty { display: none; }
 
+.photo-count {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* A photo thumbnail is a button: tap to open it large in the shared viewer. */
+.action-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  cursor: zoom-in;
+  transition: transform 0.15s ease;
+}
+
+.action-photo-btn:hover .action-photo,
+.action-photo-btn:focus-visible .action-photo { border-color: var(--primary); }
+.action-photo-btn:active { transform: scale(0.98); }
+
+/* Overview: the first four gallery photos and a jump to the full set. */
+.photo-peek-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.photo-peek-more { margin-top: 2px; }
+
+/* Header: the team logo on a chip beside the booth number. */
+.modal-booth-logo {
+  height: 56px;
+  max-width: 140px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.modal-booth-logo.hidden { display: none; }
+
+.modal-booth-logo img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.category-pill.country-pill {
+  background: rgba(148, 163, 184, 0.12);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.category-pill.hidden { display: none; }
+
+/* Long organisation + theme lines wrap; keep them a rounded box rather than a stretched oval. */
+.header-pills .category-pill { border-radius: 12px; }
+
+/* "Supported by": partner logos on light chips (dark chips for logos drawn in white). */
+.partner-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.partner-logo {
+  height: 56px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo img {
+  max-height: 40px;
+  max-width: 120px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-booth-logo.dark-chip,
+.partner-logo.dark-chip {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Media tab: the poster viewer (tap to enlarge, arrows and a strip to switch posters). */
+.media-screen { position: relative; }
+
+.media-screen-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.poster-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.poster-nav.hidden { display: none; }
+.poster-prev { left: 8px; }
+.poster-next { right: 8px; }
+
+.poster-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  margin: 6px 0 4px;
+  scrollbar-width: thin;
+}
+
+.poster-strip.hidden { display: none; }
+
+.poster-thumb {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 54px;
+  padding: 0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: #0b1220;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.poster-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-thumb.active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+.gallery-lightbox-nav.hidden { display: none; }
+
 .action-photo {
   display: block;
   width: 100%;
@@ -2564,6 +2736,14 @@ body.touch-device #mobile-controls { display: block; }
     font-size: 20px;
     border-radius: 12px;
   }
+
+  .modal-booth-logo { height: 46px; max-width: 96px; padding: 5px 8px; border-radius: 12px; }
+  /* With a logo in the header, the title takes its own full-width row under number, logo and heart. */
+  #booth-modal .modal-header-info { order: 3; flex: 1 1 100%; }
+  #booth-modal .heart-btn { margin-left: auto; }
+  .partner-logo { height: 48px; padding: 6px 10px; }
+  .partner-logo img { max-height: 34px; max-width: 100px; }
+  .photo-peek-strip { gap: 6px; }
 
   .modal-header-info h2 { font-size: 19px; }
 

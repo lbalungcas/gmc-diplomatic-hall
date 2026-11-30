@@ -291,14 +291,59 @@ await check('booth modal opens and closes', `
   ${settle}
   return { ok: open && !${G}.openModals.includes('booth-modal'), detail: 'opened=' + open };`);
 
-await check('booth modal shows the team poster', `
+// Posters load with the Project Media tab: the team's screen posters first, the easel poster last.
+await check('booth modal shows the team posters', `
   ${G}.openBoothModal(3);
   ${settle}
   const img = document.getElementById('modal-screen-img');
+  const before = img.getAttribute('src');
+  document.querySelector('.tab-btn[data-tab="tab-media"]').click();
+  ${settle}
   const r = await fetch(img.src, { method: 'HEAD' });
+  const strip = document.querySelectorAll('#modal-poster-strip .poster-thumb').length;
+  const videos = document.querySelectorAll('#tab-media video, #tab-media iframe').length;
   document.querySelectorAll('[data-close="booth-modal"]').forEach(b => b.click());
   ${settle}
-  return { ok: r.ok && /posters/.test(img.src), detail: img.src.replace(location.origin, '') + ' HTTP ' + r.status };`);
+  return { ok: !before && r.ok && /booths\\/media\\/03\\/poster-1/.test(img.src) && strip === 4 && videos === 0,
+           detail: img.src.replace(location.origin, '') + ' HTTP ' + r.status + ', ' + strip + ' posters in the strip, ' + videos + ' videos on the tab' };`);
+
+// Team media (src/data/boothMedia.json): logo, partners, photo thumbnails, and the shared viewer.
+await check('booth media: logo, partners, photos and viewer', `
+  ${G}.openBoothModal(9);
+  ${settle}
+  const logo = document.querySelector('#modal-booth-logo img');
+  const logoShown = !document.getElementById('modal-booth-logo').classList.contains('hidden') && /09\\/logo\\.webp/.test(logo.src);
+  const partners = document.querySelectorAll('#modal-partners .partner-logo').length;
+  const peek = document.querySelectorAll('#modal-photo-peek-strip .action-photo-btn').length;
+  const thumbs = document.querySelectorAll('#modal-action-photos-grid .action-photo-btn');
+  const smOnly = [...thumbs].every((b) => /-sm\\.webp$/.test(b.querySelector('img').src));
+  thumbs[2].click();
+  ${settle}
+  const box = document.getElementById('gallery-lightbox');
+  const big = document.getElementById('gallery-lightbox-img').src;
+  const opened = !box.classList.contains('hidden') && /09\\/photo-03\\.webp$/.test(big);
+  document.getElementById('gallery-lightbox-next').click();
+  const stepped = /photo-04\\.webp$/.test(document.getElementById('gallery-lightbox-img').src);
+  document.querySelectorAll('[data-close="booth-modal"]').forEach(b => b.click());
+  ${settle}
+  const closed = box.classList.contains('hidden');
+  return { ok: logoShown && partners === 8 && peek === 4 && thumbs.length === 15 && smOnly && opened && stepped && closed,
+           detail: 'logo=' + logoShown + ' partners=' + partners + ' peek=' + peek + ' thumbs=' + thumbs.length + ' smOnly=' + smOnly
+             + ' viewer=' + opened + ' step=' + stepped + ' closedWithModal=' + closed };`);
+
+// The Youth Media Hub's event gallery shares the same viewer.
+await check('event gallery opens photos in the shared viewer', `
+  await ${G}.openEventGallery();
+  ${settle}
+  const thumbs = document.querySelectorAll('#gallery-grid .gallery-thumb');
+  const smOnly = [...thumbs].every((b) => /\\/gallery\\/photo-\\d+-sm\\.webp$/.test(b.querySelector('img').src));
+  if (thumbs.length) thumbs[0].click();
+  const box = document.getElementById('gallery-lightbox');
+  const opened = !box.classList.contains('hidden') && /\\/gallery\\/photo-001\\.webp$/.test(document.getElementById('gallery-lightbox-img').src);
+  document.querySelectorAll('[data-close="gallery-modal"]').forEach(b => b.click());
+  ${settle}
+  return { ok: thumbs.length >= 200 && smOnly && opened && box.classList.contains('hidden'),
+           detail: thumbs.length + ' photos, thumbnails only=' + smOnly + ', viewer=' + opened };`);
 
 // Opening a booth plays its pitch (booth 7 has only the live one, src/data/pitches.json); closing stops it.
 await check('booth pitch video plays on open, stops on close', `

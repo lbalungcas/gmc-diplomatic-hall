@@ -21,6 +21,7 @@ import postersData from './data/posters.json';
 import backwallsData from './data/backwalls.json';
 import organizerArt from './data/organizerArt.json';
 import pitchesData from './data/pitches.json';
+import boothMediaData from './data/boothMedia.json';
 import { createPresence, getVisitorInfo, colorFromId } from './modules/presence.js';
 import { track } from './modules/analytics.js';
 import { buildOrganizerBooth, organizerObstacles, TV_W, TV_H } from './modules/organizers.js';
@@ -1435,7 +1436,8 @@ function pickTV(ndcX = 0, ndcY = 0, maxDist = TV_AIM_DISTANCE) {
 function openTV(tv) {
   if (!tv) return;
   if (tv.boothId) {
-    openBoothModal(tv.boothId, { tab: 'tab-media', playWithSound: true });
+    // The pop-up no longer carries the TV loop: a booth TV opens the booth with its pitch playing.
+    openBoothModal(tv.boothId);
   } else if (tv.orgId) {
     openOrganizerModal(tv.orgId, { playWithSound: true });
   }
@@ -2303,10 +2305,10 @@ function setupControls() {
 
     // A modal is open: only modal-related shortcuts.
     if (openModals.size > 0) {
-      if (!document.getElementById('gallery-lightbox')?.classList.contains('hidden')) {
-        if (e.code === 'Escape') { e.preventDefault(); closeGalleryLightbox(); return; }
-        if (e.code === 'ArrowLeft') { e.preventDefault(); stepGalleryLightbox(-1); return; }
-        if (e.code === 'ArrowRight') { e.preventDefault(); stepGalleryLightbox(1); return; }
+      if (isLightboxOpen()) {
+        if (e.code === 'Escape') { e.preventDefault(); closeLightbox(); return; }
+        if (e.code === 'ArrowLeft') { e.preventDefault(); stepLightbox(-1); return; }
+        if (e.code === 'ArrowRight') { e.preventDefault(); stepLightbox(1); return; }
       }
       switch (e.code) {
         case 'Escape': closeAllModals(); break;
@@ -2314,10 +2316,10 @@ function setupControls() {
         case 'KeyT': toggleTeleportModal(); break;
         case 'KeyM': toggleSound(); break;
         case 'ArrowLeft':
-          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepGalleryLightbox(-1); }
+          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepLightbox(-1); }
           break;
         case 'ArrowRight':
-          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepGalleryLightbox(1); }
+          if (isModalOpen('gallery-modal')) { e.preventDefault(); stepLightbox(1); }
           break;
       }
       return;
@@ -3031,9 +3033,6 @@ function closeModal(id) {
     if (mount) mount.innerHTML = '';
   }
   if (id === 'booth-modal') {
-    const mount = $('modal-video-mount');
-    if (mount) mount.innerHTML = '';
-    stopPopupVideo($('modal-tv-video'));
     stopPopupVideo($('modal-pitch-video'));
     pitchShown = null;
     currentBoothId = null;
@@ -3041,8 +3040,8 @@ function closeModal(id) {
   if (id === 'org-modal') {
     stopPopupVideo($('org-tv-video'));
   }
-  if (id === 'gallery-modal') {
-    closeGalleryLightbox();
+  if (id === 'gallery-modal' || id === 'booth-modal') {
+    closeLightbox();
   }
 
   if (openModals.size === 0) {
@@ -3226,7 +3225,7 @@ function loadPopupVideo(video, src, { play = false, poster = '' } = {}) {
 }
 
 function isPopupVideoPlaying() {
-  return ['modal-tv-video', 'org-tv-video', 'modal-pitch-video'].some((id) => {
+  return ['org-tv-video', 'modal-pitch-video'].some((id) => {
     const v = $(id);
     return v && !v.paused && !v.muted;
   });
@@ -3325,21 +3324,185 @@ function hasRealBoothQuiz(quiz) {
   return true;
 }
 
-function renderActionPhotos(images) {
+// --- Booth media: logo, partners, posters and the project gallery ---
+// src/data/boothMedia.json, built from the teams' asset drop by scripts/build_booth_media.py. The pop-up
+// shows small thumbnails (about 20 KB each) and fetches a large file only when one is enlarged.
+
+/** The booth's photos as { sm, lg, w, h }; falls back to the plain URL list in booths.json. */
+function boothPhotos(boothId, info = {}) {
+  const media = boothMediaData[String(boothId)];
+  if (media && Array.isArray(media.photos) && media.photos.length) return media.photos;
+  return (Array.isArray(info.images) ? info.images : [])
+    .filter((src) => typeof src === 'string' && src.trim())
+    .map((src) => ({ sm: src, lg: src }));
+}
+
+/** The team's screen posters, then the booth easel poster (what is printed at the booth). */
+function boothPosters(boothId, name) {
+  const media = boothMediaData[String(boothId)];
+  const list = (media && Array.isArray(media.posters) ? media.posters : [])
+    .map((p) => ({ sm: p.sm, lg: p.lg, w: p.w, h: p.h, label: 'Team poster' }));
+  const easel = postersData[String(boothId)];
+  if (easel) list.push({ sm: easel.sm || easel.lg, lg: easel.lg, label: 'Booth poster', portrait: true });
+  if (!list.length) {
+    const terminal = `/textures/booth_${pad2(boothId)}_screen.png`;
+    list.push({ sm: terminal, lg: terminal, label: 'Presentation terminal' });
+  }
+  return list.map((p) => ({ ...p, alt: `${name}: ${p.label.toLowerCase()}` }));
+}
+
+function photoThumb(photo, idx, name, onOpen, className = 'action-photo-btn') {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = className;
+  btn.setAttribute('aria-label', `Enlarge photo ${idx + 1}`);
+  const img = document.createElement('img');
+  img.className = 'action-photo';
+  img.src = photo.sm;
+  img.alt = `${name}: project photo ${idx + 1}`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  btn.appendChild(img);
+  btn.addEventListener('click', () => onOpen(idx));
+  return btn;
+}
+
+let boothPosterList = [];
+let boothPosterIndex = 0;
+
+function showBoothPoster(index) {
+  if (!boothPosterList.length) return;
+  const n = boothPosterList.length;
+  boothPosterIndex = ((index % n) + n) % n;
+  const poster = boothPosterList[boothPosterIndex];
+  const img = $('modal-screen-img');
+  // The large file reads well at panel width; the strip below uses the small ones.
+  img.src = poster.lg;
+  img.alt = poster.alt;
+  $('modal-media-screen').classList.toggle('is-poster', !!poster.portrait);
+  $('modal-media-label').textContent = n > 1 ? `${poster.label} (${boothPosterIndex + 1} of ${n})` : poster.label;
+  document.querySelectorAll('#modal-poster-strip .poster-thumb').forEach((b, i) => {
+    const on = i === boothPosterIndex;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+}
+
+function renderBoothMedia(boothId, info, name) {
+  const media = boothMediaData[String(boothId)] || {};
+
+  // Header: the team logo beside the booth number, and the country.
+  const logoBox = $('modal-booth-logo');
+  const logoImg = logoBox && logoBox.querySelector('img');
+  if (logoBox && logoImg) {
+    const logo = media.logo;
+    logoBox.classList.toggle('hidden', !logo);
+    logoBox.classList.toggle('dark-chip', !!(logo && logo.chip === 'dark'));
+    if (logo) {
+      logoImg.src = logo.src;
+      logoImg.alt = `${name} logo`;
+    } else {
+      logoImg.removeAttribute('src');
+    }
+  }
+  const country = $('modal-booth-country');
+  if (country) {
+    const text = String(info.country || '').trim();
+    country.textContent = text ? `📍 ${text}` : '';
+    country.classList.toggle('hidden', !text);
+  }
+
+  // Supporting organisations.
+  const partners = Array.isArray(media.partners) ? media.partners : [];
+  const strip = $('modal-partners');
+  if (strip) {
+    strip.innerHTML = '';
+    partners.forEach((p) => {
+      const li = document.createElement('li');
+      li.className = 'partner-logo' + (p.chip === 'dark' ? ' dark-chip' : '');
+      if (p.name) li.title = p.name;
+      const img = document.createElement('img');
+      img.src = p.src;
+      img.alt = p.name || 'Supporting organisation';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+      li.appendChild(img);
+      strip.appendChild(li);
+    });
+    $('modal-partners-section')?.classList.toggle('hidden', partners.length === 0);
+  }
+
+  // Photos: the full grid on the media tab, the first four on the overview.
+  const photos = boothPhotos(boothId, info);
+  const slides = photos.map((ph, i) => ({ src: ph.lg, alt: `${name}: project photo ${i + 1}`, caption: name }));
+  const openPhoto = (i) => openLightbox(slides, i);
   const grid = $('modal-action-photos-grid');
   const empty = $('modal-action-photos-empty');
-  if (!grid || !empty) return;
-  grid.innerHTML = '';
-  const list = Array.isArray(images) ? images.filter((src) => typeof src === 'string' && src.trim()) : [];
-  empty.classList.toggle('hidden', list.length > 0);
-  list.forEach((src, idx) => {
-    const img = document.createElement('img');
-    img.className = 'action-photo';
-    img.src = src;
-    img.alt = `Action photo ${idx + 1}`;
-    img.loading = 'lazy';
-    grid.appendChild(img);
+  if (grid && empty) {
+    grid.innerHTML = '';
+    photos.forEach((ph, i) => grid.appendChild(photoThumb(ph, i, name, openPhoto)));
+    empty.classList.toggle('hidden', photos.length > 0);
+  }
+  const count = $('modal-photo-count');
+  if (count) count.textContent = photos.length ? `(${photos.length})` : '';
+  const peek = $('modal-photo-peek');
+  const peekStrip = $('modal-photo-peek-strip');
+  if (peek && peekStrip) {
+    peekStrip.innerHTML = '';
+    photos.slice(0, 4).forEach((ph, i) => peekStrip.appendChild(photoThumb(ph, i, name, openPhoto, 'action-photo-btn peek-thumb')));
+    peek.classList.toggle('hidden', photos.length === 0);
+    const more = $('modal-photo-peek-more');
+    if (more) {
+      const posterCount = Array.isArray(media.posters) ? media.posters.length : 0;
+      more.textContent = posterCount
+        ? `See all ${photos.length} photos & ${posterCount} poster${posterCount === 1 ? '' : 's'} →`
+        : `See all ${photos.length} photos →`;
+    }
+  }
+
+  // Posters: one at a time on the media screen, a strip of small ones to switch between.
+  boothPosterList = boothPosters(boothId, name);
+  const pstrip = $('modal-poster-strip');
+  if (pstrip) {
+    pstrip.innerHTML = '';
+    if (boothPosterList.length > 1) {
+      boothPosterList.forEach((p, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'poster-thumb';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', `${p.label} ${i + 1} of ${boothPosterList.length}`);
+        const img = document.createElement('img');
+        img.src = p.sm;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        b.appendChild(img);
+        b.addEventListener('click', () => showBoothPoster(i));
+        pstrip.appendChild(b);
+      });
+    }
+    pstrip.classList.toggle('hidden', boothPosterList.length < 2);
+  }
+  $('modal-poster-prev')?.classList.toggle('hidden', boothPosterList.length < 2);
+  $('modal-poster-next')?.classList.toggle('hidden', boothPosterList.length < 2);
+  // The poster itself is fetched when the media tab opens (activateTab), not with the overview.
+  boothPosterIndex = 0;
+  $('modal-screen-img').removeAttribute('src');
+  $('modal-media-id').textContent = pad2(boothId);
+}
+
+function setupBoothMediaControls() {
+  $('modal-poster-prev')?.addEventListener('click', () => showBoothPoster(boothPosterIndex - 1));
+  $('modal-poster-next')?.addEventListener('click', () => showBoothPoster(boothPosterIndex + 1));
+  $('modal-screen-open')?.addEventListener('click', () => {
+    if (!boothPosterList.length) return;
+    openLightbox(boothPosterList.map((p) => ({ src: p.lg, alt: p.alt, caption: p.label })), boothPosterIndex, {
+      onShow: (i) => showBoothPoster(i),
+    });
   });
+  $('modal-photo-peek-more')?.addEventListener('click', () => activateTab('tab-media'));
 }
 
 function safeUrl(url) {
@@ -3424,27 +3587,13 @@ function activateTab(tabId) {
     if (pitch && !pitch.paused) pitch.pause();
   }
 
-  // Lazy-load media only when the media tab is shown.
+  // The media tab is posters and photos only (no booth TV loop or intro video); the poster loads now.
   if (tabId === 'tab-media' && currentBoothId) {
-    const info = boothsData.find(b => b.id === currentBoothId) || {};
-
-    // The booth TV loop, now with sound available (paused unless opened from the TV itself).
-    const tvVideo = $('modal-tv-video');
-    if (tvVideo && !tvVideo.getAttribute('src')) {
-      loadPopupVideo(tvVideo, boothScreenVideoSrc(currentBoothId), { poster: `/textures/booth_${pad2(currentBoothId)}_screen.png` });
-    }
-
-    const wrapper = $('modal-video-wrapper');
-    const mount = $('modal-video-mount');
-    if (info.introVideo && mount && !mount.firstChild) {
-      const vid = extractYouTubeId(info.introVideo);
-      mount.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?rel=0&playsinline=1" title="Booth intro video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      wrapper.classList.remove('hidden');
-    }
+    if (!$('modal-screen-img').getAttribute('src')) showBoothPoster(boothPosterIndex);
   }
 }
 
-function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false } = {}) {
+function openBoothModal(boothId, { tab = 'tab-overview' } = {}) {
   const firstVisit = !visitedBooths.has(boothId);
   visitedBooths.add(boothId);
   saveSet('gmc_visited_booths', visitedBooths);
@@ -3479,34 +3628,15 @@ function openBoothModal(boothId, { tab = 'tab-overview', playWithSound = false }
   $('modal-quiz-pill').classList.toggle('hidden', !(realQuiz && quizPassed.has(boothId)));
   $('quiz-tab-dot').classList.toggle('on', realQuiz && !quizPassed.has(boothId));
 
-  // The team's poster (the one on the booth easel) at full size, where there is one.
-  const screenImg = $('modal-screen-img');
-  const poster = postersData[String(boothId)];
-  screenImg.src = poster ? poster.lg : `/textures/booth_${pad2(boothId)}_screen.png`;
-  screenImg.alt = poster ? `${boothInfo.name || boothMeta.title} poster` : `${boothInfo.name || boothMeta.title} display terminal`;
-  $('modal-media-screen').classList.toggle('is-poster', !!poster);
-  $('modal-media-label').textContent = poster ? 'Team poster' : 'Presentation terminal';
-  $('modal-media-id').textContent = pad2(boothId);
-
-  const videoWrapper = $('modal-video-wrapper');
-  $('modal-video-mount').innerHTML = '';
-  videoWrapper.classList.add('hidden');
-  stopPopupVideo($('modal-tv-video'));
+  // Logo, country, partners, posters and photos (thumbnails only until something is enlarged).
+  renderBoothMedia(boothId, boothInfo, boothName);
 
   renderStats(boothInfo.stats);
   renderReachText(boothInfo.reachText);
   renderLinksAndSocials(boothInfo);
-  renderActionPhotos(boothInfo.images);
   renderQuiz(boothInfo.quiz, boothId);
   refreshBoothEngagementUI(boothId);
   activateTab(tab);
-
-  if (playWithSound) {
-    const tvVideo = $('modal-tv-video');
-    loadPopupVideo(tvVideo, boothScreenVideoSrc(boothId), { play: true, poster: `/textures/booth_${pad2(boothId)}_screen.png` });
-    emitAnalytics('intro_play', { boothId });
-    showToast(`${boothName} booth TV — now playing with sound.`, { icon: '📺' });
-  }
 
   $('modal-next-booth-btn').classList.toggle('hidden', nearestUnvisitedBooth() === null);
 
@@ -3968,20 +4098,35 @@ function openCommitmentWallModal() {
 }
 
 // --- Event Gallery (Youth Media Hub) ---
+// public/gallery/manifest.json (scripts/build_gallery.py): ~200 event photos as { sm, lg }. The grid shows
+// the ~20 KB thumbnails, lazily as they scroll into view; the viewer fetches the large file. Falls back to
+// the kiosk slideshow's photos if the gallery has not been built.
 let gallerySlides = [];
-let galleryIndex = 0;
 let galleryLoaded = false;
+let galleryRendered = false;
 
 async function loadGallerySlides() {
   if (galleryLoaded) return gallerySlides;
-  galleryLoaded = true;
   try {
-    const res = await fetch('/attract/manifest.json', { cache: 'no-cache' });
+    const res = await fetch('/gallery/manifest.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    gallerySlides = Array.isArray(data?.slides) ? data.slides.filter((s) => typeof s === 'string') : [];
+    gallerySlides = (Array.isArray(data?.photos) ? data.photos : []).filter((p) => p && p.sm && p.lg);
   } catch (e) {
     gallerySlides = [];
   }
+  if (!gallerySlides.length) {
+    try {
+      const res = await fetch('/attract/manifest.json', { cache: 'no-cache' });
+      const data = await res.json();
+      gallerySlides = (Array.isArray(data?.slides) ? data.slides : [])
+        .filter((s) => typeof s === 'string')
+        .map((src) => ({ sm: src, lg: src }));
+    } catch (e) {
+      gallerySlides = [];
+    }
+  }
+  galleryLoaded = gallerySlides.length > 0;
   return gallerySlides;
 }
 
@@ -3989,18 +4134,21 @@ function renderGalleryGrid() {
   const grid = $('gallery-grid');
   const empty = $('gallery-empty');
   if (!grid || !empty) return;
-  grid.innerHTML = '';
   empty.classList.toggle('hidden', gallerySlides.length > 0);
-  gallerySlides.forEach((src, idx) => {
+  if (galleryRendered && gallerySlides.length) return; // built once; reopening keeps loaded thumbnails
+  grid.innerHTML = '';
+  galleryRendered = gallerySlides.length > 0;
+  gallerySlides.forEach((photo, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'gallery-thumb';
     btn.setAttribute('role', 'listitem');
     btn.setAttribute('aria-label', `Open event photo ${idx + 1}`);
     const img = document.createElement('img');
-    img.src = src;
+    img.src = photo.sm;
     img.alt = `Event photo ${idx + 1}`;
     img.loading = 'lazy';
+    img.decoding = 'async';
     btn.appendChild(img);
     btn.addEventListener('click', () => openGalleryLightbox(idx));
     grid.appendChild(btn);
@@ -4014,45 +4162,93 @@ async function openEventGallery() {
   emitAnalytics('gallery_open', {});
 }
 
-function openGalleryLightbox(index) {
-  if (!gallerySlides.length) return;
-  galleryIndex = ((index % gallerySlides.length) + gallerySlides.length) % gallerySlides.length;
-  const box = $('gallery-lightbox');
+/**
+ * The shared photo viewer (#gallery-lightbox): event gallery, booth photos and booth posters.
+ * `slides` are { src, alt, caption? }; only the slide on screen and its two neighbours are fetched.
+ */
+const lightbox = { slides: [], index: 0, onShow: null };
+
+function isLightboxOpen() {
+  return !$('gallery-lightbox')?.classList.contains('hidden');
+}
+
+function openLightbox(slides, index = 0, { onShow = null } = {}) {
+  if (!Array.isArray(slides) || !slides.length) return;
+  lightbox.slides = slides;
+  lightbox.onShow = onShow;
+  showLightboxSlide(index);
+  $('gallery-lightbox')?.classList.remove('hidden');
+}
+
+function showLightboxSlide(index) {
+  const { slides } = lightbox;
+  if (!slides.length) return;
+  const n = slides.length;
+  lightbox.index = ((index % n) + n) % n;
+  const slide = slides[lightbox.index];
   const img = $('gallery-lightbox-img');
   const caption = $('gallery-lightbox-caption');
-  if (!box || !img) return;
-  img.src = gallerySlides[galleryIndex];
-  img.alt = `Event photo ${galleryIndex + 1}`;
-  if (caption) caption.textContent = `${galleryIndex + 1} / ${gallerySlides.length}`;
-  box.classList.remove('hidden');
-  emitAnalytics('gallery_photo_view', { index: galleryIndex });
-}
-
-function closeGalleryLightbox() {
-  const box = $('gallery-lightbox');
-  if (!box) return;
-  box.classList.add('hidden');
-  const img = $('gallery-lightbox-img');
-  if (img) img.removeAttribute('src');
-}
-
-function stepGalleryLightbox(delta) {
-  if (!gallerySlides.length) return;
-  const box = $('gallery-lightbox');
-  if (!box || box.classList.contains('hidden')) {
-    if (isModalOpen('gallery-modal')) openGalleryLightbox(galleryIndex + delta);
-    return;
+  if (!img) return;
+  img.src = slide.src;
+  img.alt = slide.alt || '';
+  if (caption) caption.textContent = [slide.caption, n > 1 ? `${lightbox.index + 1} / ${n}` : ''].filter(Boolean).join(' · ');
+  const single = n < 2;
+  $('gallery-lightbox-prev')?.classList.toggle('hidden', single);
+  $('gallery-lightbox-next')?.classList.toggle('hidden', single);
+  // Warm the neighbours so stepping on a tablet does not wait on the network.
+  if (!single) {
+    for (const d of [1, -1]) {
+      const near = slides[(lightbox.index + d + n) % n];
+      if (near && near.src) { const pre = new Image(); pre.decoding = 'async'; pre.src = near.src; }
+    }
   }
-  openGalleryLightbox(galleryIndex + delta);
+  lightbox.onShow?.(lightbox.index);
+}
+
+function closeLightbox() {
+  const box = $('gallery-lightbox');
+  if (!box || box.classList.contains('hidden')) return;
+  box.classList.add('hidden');
+  $('gallery-lightbox-img')?.removeAttribute('src');
+  lightbox.slides = [];
+  lightbox.onShow = null;
+}
+
+function stepLightbox(delta) {
+  if (isLightboxOpen()) { showLightboxSlide(lightbox.index + delta); return; }
+  // Arrow keys in the event gallery open the viewer.
+  if (isModalOpen('gallery-modal')) openGalleryLightbox(lightbox.index + delta);
+}
+
+function openGalleryLightbox(index) {
+  const slides = gallerySlides.map((p, i) => ({ src: p.lg, alt: `Event photo ${i + 1}` }));
+  openLightbox(slides, index, { onShow: (i) => emitAnalytics('gallery_photo_view', { index: i }) });
 }
 
 function setupGalleryControls() {
-  $('gallery-lightbox-close')?.addEventListener('click', closeGalleryLightbox);
-  $('gallery-lightbox-prev')?.addEventListener('click', () => stepGalleryLightbox(-1));
-  $('gallery-lightbox-next')?.addEventListener('click', () => stepGalleryLightbox(1));
-  $('gallery-lightbox')?.addEventListener('click', (e) => {
-    if (e.target === $('gallery-lightbox')) closeGalleryLightbox();
+  $('gallery-lightbox-close')?.addEventListener('click', closeLightbox);
+  $('gallery-lightbox-prev')?.addEventListener('click', () => stepLightbox(-1));
+  $('gallery-lightbox-next')?.addEventListener('click', () => stepLightbox(1));
+  const box = $('gallery-lightbox');
+  box?.addEventListener('click', (e) => {
+    if (e.target === box) closeLightbox();
   });
+  // Swipe left/right on touch screens.
+  let startX = null;
+  let startY = 0;
+  box?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    startX = e.clientX;
+    startY = e.clientY;
+  });
+  box?.addEventListener('pointerup', (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLightbox(dx < 0 ? 1 : -1);
+  });
+  box?.addEventListener('pointercancel', () => { startX = null; });
 }
 
 // --- Passport System ---
@@ -4164,7 +4360,7 @@ function setupHUD() {
   // The stage stream (LED wall) must never talk over a pitch or another pop-up video: re-check its
   // volume the instant one of those starts, pauses, ends or is unloaded. updateStageVolume() is 0
   // while any of them is playing with sound.
-  for (const id of ['modal-pitch-video', 'modal-tv-video', 'org-tv-video']) {
+  for (const id of ['modal-pitch-video', 'org-tv-video']) {
     const v = $(id);
     if (!v) continue;
     for (const ev of ['play', 'playing', 'pause', 'ended', 'emptied', 'volumechange']) {
@@ -4252,6 +4448,7 @@ function setupHUD() {
   });
 
   setupGalleryControls();
+  setupBoothMediaControls();
   // Hall posts go through /commit/ so moderation stays in one place.
 
   // Minimap: click/tap a booth to track it; collapse on small screens.
